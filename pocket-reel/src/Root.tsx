@@ -12,6 +12,7 @@ import {ReelSignature, SIG_TOTAL} from './signature/ReelSignature';
 import {ReelSignaturePrint, SIGP_TOTAL} from './signature/ReelSignaturePrint';
 import {ReelPrintAd02, PRINTAD02_TOTAL} from './printad02/ReelPrintAd02';
 import {ReelClean01, CLEAN01_TOTAL} from './clean01/ReelClean01';
+import {ReelPrintAd03, PRINTAD03_TOTAL} from './printad03/ReelPrintAd03';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -37,6 +38,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Style 05b — original video + print-ad overlay graphics (English) */}
     {/* Style 05b — Print Ad overlay, episode 02: people buy safe decisions */}
     <Composition id="PocketPrintAd02" component={ReelPrintAd02} durationInFrames={PRINTAD02_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 05b — Print Ad overlay, episode 03: three things break a business */}
+    <Composition id="PocketPrintAd03" component={ReelPrintAd03} durationInFrames={PRINTAD03_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketPremiumEN" component={ReelPremiumEN} durationInFrames={PREMIUM_EN_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 06 — Pocket Signature (mix of Styles 01–05, REF-04 content) */}
     <Composition id="PocketSignature" component={ReelSignature} durationInFrames={SIG_TOTAL} fps={30} width={1080} height={1920} />
