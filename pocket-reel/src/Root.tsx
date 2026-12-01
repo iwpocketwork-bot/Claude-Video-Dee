@@ -13,6 +13,7 @@ import {ReelSignaturePrint, SIGP_TOTAL} from './signature/ReelSignaturePrint';
 import {ReelPrintAd02, PRINTAD02_TOTAL} from './printad02/ReelPrintAd02';
 import {ReelClean01, CLEAN01_TOTAL} from './clean01/ReelClean01';
 import {ReelPrintAd03, PRINTAD03_TOTAL} from './printad03/ReelPrintAd03';
+import {ReelJanjiTeaser, JANJI_TOTAL} from './janji/ReelJanjiTeaser';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -48,6 +49,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Style 06c — Pocket Clean: REF-04 look with Pocket brand kit */}
     {/* Pocket Clean applied to own footage: cut-out talking head, upscaled, 16:9 */}
     <Composition id="PocketClean01Wide" component={ReelClean01} durationInFrames={CLEAN01_TOTAL} fps={30} width={1920} height={1080} />
+    {/* "Janji" AI raya film — soft-sell teaser, 9:16 */}
+    <Composition id="JanjiTeaser" component={ReelJanjiTeaser} durationInFrames={JANJI_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
   </>
