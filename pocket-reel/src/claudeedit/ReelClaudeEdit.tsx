@@ -638,7 +638,7 @@ const CUES: Cue[] = [
 
 /** optional VO: one file per script line, placed at its script start (seconds) */
 export type VoLine = [string, number];
-export const ReelClaudeEdit: React.FC<{vo?: VoLine[]; musicVol?: number}> = ({vo = [], musicVol = 0.4}) => {
+export const ReelClaudeEdit: React.FC<{vo?: VoLine[]; musicVol?: number}> = ({vo = [], musicVol = 0.5}) => {
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => {
     Promise.all(['400 40px Poppins', '500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '800 40px Poppins', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map((x) => document.fonts.load(x))).then(() => continueRender(h));
