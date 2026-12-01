@@ -15,6 +15,7 @@ import {ReelClean01, CLEAN01_TOTAL} from './clean01/ReelClean01';
 import {ReelPrintAd03, PRINTAD03_TOTAL} from './printad03/ReelPrintAd03';
 import {ReelJanjiTeaser, JANJI_TOTAL} from './janji/ReelJanjiTeaser';
 import {ReelPrintAd04, PRINTAD04_TOTAL} from './printad04/ReelPrintAd04';
+import {ReelClaudeEdit, CE_TOTAL} from './claudeedit/ReelClaudeEdit';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -54,6 +55,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PocketClean01Wide" component={ReelClean01} durationInFrames={CLEAN01_TOTAL} fps={30} width={1920} height={1080} />
     {/* "Janji" AI raya film — soft-sell teaser, 9:16 */}
     <Composition id="JanjiTeaser" component={ReelJanjiTeaser} durationInFrames={JANJI_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Pocket Clean tutorial: Edit Video Guna Claude, step by step (9:16) */}
+    <Composition id="ClaudeEditTutorial" component={ReelClaudeEdit} durationInFrames={CE_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
   </>
