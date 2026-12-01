@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
@@ -45,6 +45,26 @@ const CY = 560;
 const CW = 900;
 const CH = 780;
 
+/** official Claude mark (simple-icons, brand colour #D97757) shown before the word "Claude" */
+const Mark: React.FC<{size?: string | number; style?: React.CSSProperties}> = ({size = '0.82em', style}) => (
+  <Img src={staticFile('brand/claude.svg')} style={{height: size, width: size, verticalAlign: '-0.08em', marginRight: '0.18em', display: 'inline-block', ...style}} />
+);
+const withMark = (t: string): React.ReactNode => {
+  const parts = t.split('Claude');
+  if (parts.length === 1) return t;
+  return parts.map((p, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && (
+        <span style={{whiteSpace: 'nowrap'}}>
+          <Mark />
+          Claude
+        </span>
+      )}
+      {p}
+    </React.Fragment>
+  ));
+};
+
 const Show: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => {
   const f = useCurrentFrame();
   return f >= from && f < to ? <>{children}</> : null;
@@ -82,7 +102,7 @@ const Words: React.FC<{w: Wd[]; size: number; color: string; weight?: number; ou
         const v = k(f, at, at + 10);
         return (
           <span key={i} style={{display: 'inline-block', marginRight: '0.24em', opacity: v * (1 - out), filter: `blur(${(1 - v) * 12 + out * 12}px)`, transform: `translateY(${(1 - v) * 16}px)`, ...st}}>
-            {t}
+            {withMark(t)}
           </span>
         );
       })}
@@ -139,7 +159,7 @@ const Tap: React.FC<{at: number; x: number; y: number}> = ({at, x, y}) => {
 const AppBar: React.FC<{title?: string}> = ({title = 'Claude'}) => (
   <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 32px', borderBottom: '1px solid rgba(255,255,255,.08)'}}>
     <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-      <div style={{width: 18, height: 18, borderRadius: 9, background: C.orange}} />
+      {title === 'Claude' ? <Mark size={30} style={{marginRight: 0}} /> : <div style={{width: 18, height: 18, borderRadius: 9, background: C.orange}} />}
       <span style={{fontWeight: 600, fontSize: 30}}>{title}</span>
     </div>
     <span style={{fontFamily: C.mono, fontSize: 20, color: C.grey}}>9:41</span>
@@ -203,7 +223,7 @@ const StepHeader: React.FC = () => {
   return (
     <div style={{position: 'absolute', left: 80, right: 80, top: 150, opacity: vis}}>
       <Mono dark={dark} style={{color: dark ? 'rgba(255,255,255,.6)' : '#6b6b74'}}>
-        Step {('0' + (idx + 1)).slice(-2)} / 10 · edit video guna claude
+        Step {('0' + (idx + 1)).slice(-2)} / 10 · edit video guna <Mark size={20} style={{marginLeft: 4, marginRight: 6, verticalAlign: '-3px'}} />claude
       </Mono>
       <div style={{display: 'flex', gap: 8, marginTop: 16}}>
         {new Array(10).fill(0).map((_, i) => (
@@ -278,7 +298,7 @@ const Hook: React.FC = () => {
         </div>
       </Card>
       <div style={{position: 'absolute', left: 0, right: 0, top: 900, display: 'flex', justifyContent: 'center', opacity: Math.min(1, guna * 1.4) * (1 - out), transform: `scale(${0.6 + guna * 0.4})`}}>
-        <div style={{background: C.ink, color: C.lime, fontFamily: C.font, fontWeight: 800, fontSize: 92, padding: '18px 56px', borderRadius: 60, boxShadow: '0 30px 60px rgba(0,0,0,.25)'}}>Guna Claude!</div>
+        <div style={{background: C.ink, color: C.lime, fontFamily: C.font, fontWeight: 800, fontSize: 92, padding: '18px 56px', borderRadius: 60, boxShadow: '0 30px 60px rgba(0,0,0,.25)'}}>{withMark('Guna Claude!')}</div>
       </div>
     </AbsoluteFill>
   );
@@ -351,9 +371,12 @@ const S3C: React.FC<{a: number}> = ({a}) => {
       </div>
       <div style={{position: 'absolute', left: 40, right: 40, top: 140, opacity: Math.min(1, file * 1.4), transform: `translateY(${(1 - file) * 40}px)`}}>
         <div style={{display: 'flex', gap: 24, alignItems: 'center', background: C.card2, borderRadius: 24, padding: 22, border: '1px solid rgba(255,255,255,.1)'}}>
-          <Img src={staticFile('style06/t1.jpg')} style={{width: 120, height: 160, objectFit: 'cover', borderRadius: 14}} />
+          <div style={{position: 'relative'}}>
+            <Img src={staticFile('claudeedit/raw.jpg')} style={{width: 120, height: 160, objectFit: 'cover', borderRadius: 14, display: 'block'}} />
+            <div style={{position: 'absolute', left: 8, top: 8, fontFamily: C.mono, fontWeight: 700, fontSize: 16, background: C.orange, color: '#fff', borderRadius: 6, padding: '2px 8px'}}>RAW</div>
+          </div>
           <div style={{flex: 1}}>
-            <div style={{fontSize: 30, fontWeight: 600}}>video_raya.mp4</div>
+            <div style={{fontSize: 30, fontWeight: 600}}>rakaman_raw.mp4</div>
             <div style={{fontFamily: C.mono, fontSize: 20, color: C.grey, marginTop: 4}}>48 MB · 0:52</div>
             <div style={{marginTop: 18}}>
               <Progress a={a + 70} b={a + 132} w={520} label="muat naik" />
@@ -372,7 +395,7 @@ const S4 = (a: number) => (
     <AppBar />
     <div style={{padding: '40px 40px 0', display: 'flex', flexDirection: 'column', gap: 26}}>
       <Mono dark>Lampiran</Mono>
-      <Check at={a + 6}>video_raya.mp4</Check>
+      <Check at={a + 6}>rakaman_raw.mp4</Check>
       <Check at={a + 30}>logo.png</Check>
       <Check at={a + 54}>lagu.mp3</Check>
       <div style={{display: 'flex', gap: 18, marginTop: 20}}>
@@ -449,8 +472,11 @@ const S7C: React.FC<{a: number}> = ({a}) => {
       <AppBar />
       <div style={{display: 'flex', gap: 34, padding: '40px 40px'}}>
         <div style={{width: 340, height: 600, borderRadius: 26, overflow: 'hidden', position: 'relative', background: '#000'}}>
-          <Img src={staticFile('style06/t1.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + play * 0.08})`}} />
-          <div style={{position: 'absolute', left: 16, right: 16, bottom: 70, textAlign: 'center', fontSize: 22, fontWeight: 700, color: '#fff', textShadow: '0 2px 8px rgba(0,0,0,.6)', opacity: k(f, a + 40, a + 48)}}>sari kata ✓</div>
+          <Sequence from={a} layout="none">
+            <OffthreadVideo src={staticFile('ref/clean01_hires.mp4')} startFrom={s(13.75)} playbackRate={0.85} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 40%'}} />
+          </Sequence>
+          <Img src={staticFile('logo-white.png')} style={{position: 'absolute', right: 14, top: 16, width: 92, opacity: k(f, a + 30, a + 40)}} />
+          <div style={{position: 'absolute', left: 16, right: 16, bottom: 64, textAlign: 'center', fontSize: 24, fontWeight: 700, color: '#fff', textShadow: '0 2px 8px rgba(0,0,0,.7)', opacity: k(f, a + 70, a + 78)}}>Mulakan record!</div>
           <div style={{position: 'absolute', left: 16, right: 16, bottom: 24, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.3)'}}>
             <div style={{width: `${play * 100}%`, height: '100%', borderRadius: 4, background: C.lime}} />
           </div>
@@ -603,7 +629,7 @@ const Capsule: React.FC = () => {
   const v = k(f, a, a + 7) * (1 - k(f, b - 5, b));
   return (
     <div style={{position: 'absolute', top: 1430, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#fff', color: C.ink, fontFamily: C.font, fontWeight: 500, fontSize: 34, padding: '13px 32px', borderRadius: 40, boxShadow: '0 12px 30px rgba(0,0,0,.16)', opacity: v, transform: `translateY(${(1 - v) * 12}px) scale(${0.94 + v * 0.06})`, filter: `blur(${(1 - v) * 6}px)`, whiteSpace: 'nowrap'}}>{cur[2]}</div>
+      <div style={{background: '#fff', color: C.ink, fontFamily: C.font, fontWeight: 500, fontSize: 34, padding: '13px 32px', borderRadius: 40, boxShadow: '0 12px 30px rgba(0,0,0,.16)', opacity: v, transform: `translateY(${(1 - v) * 12}px) scale(${0.94 + v * 0.06})`, filter: `blur(${(1 - v) * 6}px)`, whiteSpace: 'nowrap'}}>{withMark(cur[2])}</div>
     </div>
   );
 };
