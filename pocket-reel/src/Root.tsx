@@ -17,6 +17,7 @@ import {ReelJanjiTeaser, JANJI_TOTAL} from './janji/ReelJanjiTeaser';
 import {ReelPrintAd04, PRINTAD04_TOTAL} from './printad04/ReelPrintAd04';
 import {ReelClaudeEdit, CE_TOTAL} from './claudeedit/ReelClaudeEdit';
 import {ReelJanjiKupas, KUPAS_TOTAL} from './janji/ReelJanjiKupas';
+import {ReelShowcase, SHOWCASE_TOTAL} from './showcase/ReelShowcase';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -60,6 +61,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ClaudeEditTutorial" component={ReelClaudeEdit} durationInFrames={CE_TOTAL} fps={30} width={1080} height={1920} />
     {/* "Janji" breakdown (kupasan) — Pocket Clean, text only, 9:16 */}
     <Composition id="JanjiKupasan" component={ReelJanjiKupas} durationInFrames={KUPAS_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 07 — Pocket Showcase: before → final output, Kelas Video Guna AI (9:16) */}
+    <Composition id="PocketShowcase" component={ReelShowcase} durationInFrames={SHOWCASE_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
   </>
