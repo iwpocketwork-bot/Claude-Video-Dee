@@ -127,7 +127,7 @@ const FilmCard: React.FC<{at: number; to: number; children: React.ReactNode; til
   const f = useCurrentFrame();
   const sp = useSpr(f - at, 15, 130);
   const out = k(f, to - 6, to + 6);
-  const fl = Math.sin((f - at) / 30) * 1.2;
+  const fl = 0; // no idle float: long film shots must stay still (a moving card reads as camera shake)
   return (
     <div style={{position: 'absolute', left: 60, top: 640, width: 960, height: 540, perspective: 1800, opacity: Math.min(1, sp * 1.4) * (1 - out)}}>
       <div
