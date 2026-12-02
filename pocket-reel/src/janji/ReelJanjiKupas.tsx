@@ -35,21 +35,23 @@ const s = (x: number) => Math.round(x * 30);
 type Clip = {src: [number, number]; at: number; rate?: number; muted?: boolean};
 const CLIPS: Clip[] = [
   {src: [43.45, 45.8], at: 0, rate: 0.55, muted: true}, // hook: Mak smiling, slowed, no sound
-  {src: [3.83, 14.7], at: 4.5}, // 1 — the kids' small dreams
-  {src: [20.27, 35.8], at: 15.4}, // 2 — small details → 3 — the one line (continuous)
-  {src: [52.05, 57.0], at: 30.9}, // 4 — Malam Raya, silence and light
-  {src: [59.5, 64.5], at: 35.85}, // 5 — Pagi Raya 2026
+  {src: [3.83, 14.7], at: 4.5}, // 1 — storytelling: the kids' dreams
+  {src: [24.37, 35.8], at: 15.4}, // 2 — emotion: Mak's promise
+  {src: [20.27, 24.37], at: 26.8}, // 3 — no product: small family details…
+  {src: [43.43, 45.8], at: 30.9}, //     …and Mak's smile
+  {src: [52.05, 57.5], at: 33.3}, // 4 — no dialogue: Malam Raya
+  {src: [59.5, 66.0], at: 38.75}, // 5 — your logo at the end: Pagi Raya 2026
 ];
-const T = {hook: 0, k1: s(4.5), k2: s(15.4), k3: s(19.5), k4: s(30.9), k5: s(35.85), sum: s(40.85), end: s(47.6)};
-export const KUPAS_TOTAL = s(51);
+const T = {hook: 0, k1: s(4.5), k2: s(15.4), k3: s(26.8), k4: s(33.3), k5: s(38.75), sum: s(45.25), end: s(51.7)};
+export const KUPAS_TOTAL = s(55.2);
 
-// scenes: number, title, takeaway (capsule), background
-const SC: {at: number; to: number; n?: number; title: string; note: string; dark: boolean}[] = [
-  {at: T.k1, to: T.k2, n: 1, title: 'Mula dengan impian kecil.', note: 'Watak jadi hidup bila ada impian.', dark: false},
-  {at: T.k2, to: T.k3, n: 2, title: 'Detail kecil, memori besar.', note: 'Senyuman adik. Tangan Mak lipat baju.', dark: true},
-  {at: T.k3, to: T.k4, n: 3, title: 'Satu ayat yang sentap.', note: 'Tak perlu panjang. Satu ayat dah cukup.', dark: true},
-  {at: T.k4, to: T.k5, n: 4, title: 'Biar senyap bercakap.', note: 'Tiada dialog. Cuma cahaya pelita.', dark: false},
-  {at: T.k5, to: T.sum, n: 5, title: 'Masa yang menjawab.', note: '30 tahun berlalu, tanpa satu ayat.', dark: false},
+// scenes: number, title, takeaway (capsule), background, which clips play in its card
+const SC: {at: number; to: number; n?: number; title: string; note: string; dark: boolean; clips: number[]}[] = [
+  {at: T.k1, to: T.k2, n: 1, title: 'Storytelling: ada jalan cerita.', note: 'Ada watak, ada impian, ada perjalanan.', dark: false, clips: [1]},
+  {at: T.k2, to: T.k3, n: 2, title: 'Cerita yang timbulkan emosi.', note: '', dark: true, clips: [2]},
+  {at: T.k3, to: T.k4, n: 3, title: 'Tak perlu tayang produk.', note: 'Soft selling: biar cerita yang jual.', dark: false, clips: [3, 4]},
+  {at: T.k4, to: T.k5, n: 4, title: 'Kadang-kadang, dialog pun tak perlu.', note: 'Ikut kesesuaian cerita.', dark: true, clips: [5]},
+  {at: T.k5, to: T.sum, n: 5, title: 'Logo anda? Letak di belakang.', note: 'Ini cerita raya anda.', dark: false, clips: [6]},
 ];
 
 // film dialogue (source seconds) shown as a subtitle inside the card
@@ -204,7 +206,7 @@ const Point: React.FC<{i: number}> = ({i}) => {
 const Capsule: React.FC = () => {
   const f = useCurrentFrame();
   const x = SC.find((y) => f >= y.at + 24 && f < y.to);
-  if (!x) return null;
+  if (!x || !x.note) return null;
   const v = k(f, x.at + 24, x.at + 32) * (1 - k(f, x.to - 6, x.to));
   return (
     <div style={{position: 'absolute', top: 1300, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
@@ -241,14 +243,33 @@ const PointScene: React.FC<{i: number; wipe?: boolean; children?: React.ReactNod
   );
   return wipe ? <Wipe start={x.at}>{body}</Wipe> : <AbsoluteFill>{body}</AbsoluteFill>;
 };
-const YearChip: React.FC = () => {
+const EMO = ['Rindu', 'Sedih', 'Memori', 'Kenangan'];
+/** emotion chips under the card for point 2, lit one by one */
+const EmotionChips: React.FC = () => {
   const f = useCurrentFrame();
-  const sp = useSpr(f - T.k5 - 20, 12, 180);
-  const year = Math.round(interpolate(f, [T.k5 + 30, T.k5 + 80], [1996, 2026], {...cl, easing: io}));
+  const out = k(f, T.k3 - 6, T.k3);
   return (
-    <div style={{position: 'absolute', left: 80, top: 1420, display: 'flex', alignItems: 'center', gap: 18, opacity: Math.min(1, sp * 1.4) * (1 - k(f, T.sum - 6, T.sum)), transform: `scale(${0.7 + sp * 0.3})`, transformOrigin: '0 50%'}}>
-      <div style={{background: C.ink, color: C.lime, fontFamily: C.font, fontWeight: 800, fontSize: 64, padding: '6px 30px', borderRadius: 22, letterSpacing: 1}}>{year}</div>
-      <Mono>malam raya 1996 → pagi raya 2026</Mono>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1290, display: 'flex', justifyContent: 'center', gap: 16, opacity: 1 - out}}>
+      {EMO.map((e, i) => {
+        const at = T.k2 + 40 + i * 40;
+        const sp = useSpr(f - at, 12, 190);
+        const lit = f >= at && f < at + 40;
+        return (
+          <div key={e} style={{fontFamily: C.font, fontWeight: 600, fontSize: 34, padding: '12px 28px', borderRadius: 40, background: lit ? C.lime : 'rgba(255,255,255,.1)', color: lit ? C.ink : '#fff', border: '1.5px solid rgba(255,255,255,.18)', opacity: Math.min(1, sp * 1.4), transform: `scale(${0.7 + sp * 0.3})`}}>
+            {e}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+/** "your logo here" slot that appears in the corner of the last shot */
+const LogoSlot: React.FC = () => {
+  const f = useCurrentFrame();
+  const sp = useSpr(f - T.k5 - 90, 13, 170);
+  return (
+    <div style={{position: 'absolute', right: 26, top: 24, opacity: Math.min(1, sp * 1.4), transform: `scale(${0.7 + sp * 0.3})`, transformOrigin: '100% 0'}}>
+      <div style={{border: `2.5px dashed ${C.lime}`, borderRadius: 14, padding: '10px 20px', background: 'rgba(0,0,0,.45)', fontFamily: C.mono, fontWeight: 700, fontSize: 22, letterSpacing: 2, color: C.lime}}>LOGO ANDA</div>
     </div>
   );
 };
@@ -261,10 +282,10 @@ const Summary: React.FC = () => {
     <Wipe start={a}>
       <Bg dark />
       <div style={{position: 'absolute', left: 80, right: 80, top: 560, opacity: 1 - out, filter: `blur(${out * 10}px)`}}>
-        <Words w={ws('Rasa tak datang | dari kamera.', a + 8, 5)} size={84} color="rgba(255,255,255,.6)" weight={600} />
-        <Words w={ws('Rasa datang | dari cerita.', a + 44, 5, {4: {color: C.lime}})} size={100} color="#fff" style={{marginTop: 40}} />
+        <Words w={ws('Orang tak ingat | iklan.', a + 8, 5)} size={84} color="rgba(255,255,255,.6)" weight={600} />
+        <Words w={ws('Orang ingat | perasaan.', a + 44, 5, {3: {color: C.lime}})} size={100} color="#fff" style={{marginTop: 40}} />
         <div style={{marginTop: 70, opacity: Math.min(1, pill * 1.4), transform: `scale(${0.7 + pill * 0.3})`, transformOrigin: '0 50%'}}>
-          <div style={{display: 'inline-block', background: C.lime, color: C.ink, fontFamily: C.font, fontWeight: 700, fontSize: 44, padding: '16px 40px', borderRadius: 50, boxShadow: `0 0 60px ${C.lime}44`}}>AI cuma alat. Jiwa tetap dari kita.</div>
+          <div style={{display: 'inline-block', background: C.lime, color: C.ink, fontFamily: C.font, fontWeight: 700, fontSize: 44, padding: '16px 40px', borderRadius: 50, boxShadow: `0 0 60px ${C.lime}44`}}>Cerita dulu. Jenama kemudian.</div>
         </div>
       </div>
     </Wipe>
@@ -290,7 +311,8 @@ const CUES: Cue[] = [
   [6, 'min_swish', 0.3],
   ...SC.map((x) => [x.at, x.dark !== (SC[SC.indexOf(x) - 1]?.dark ?? false) ? 'min_whoosh' : 'min_swish', 0.3] as Cue),
   ...SC.map((x) => [x.at + 6, 'pop', 0.25] as Cue),
-  [T.k5 + 80, 'min_tick', 0.35],
+  [T.k5 + 90, 'pop', 0.35],
+  ...[0, 1, 2, 3].map((i) => [T.k2 + 40 + i * 40, 'min_tick', 0.3] as Cue),
   [T.sum, 'min_whoosh', 0.35],
   [T.sum + 96, 'pop', 0.35],
   [T.end + 4, 'min_chime', 0.45],
@@ -322,45 +344,20 @@ export const ReelJanjiKupas: React.FC = () => {
       <Show from={0} to={T.k1 + 16}>
         <Hook />
       </Show>
-      <Show from={T.k1} to={T.k2 + 16}>
-        <PointScene i={0}>
-          <FilmCard at={T.k1 + 10} to={T.k2}>
-            <ClipVideo c={CLIPS[1]} />
-            <FilmSub />
-          </FilmCard>
-        </PointScene>
-      </Show>
-      {/* points 2 and 3 share one continuous clip and one card */}
-      <Show from={T.k2} to={T.k4 + 16}>
-        <Wipe start={T.k2}>
-          <Bg dark />
-          <Show from={T.k2} to={T.k3 + 6}>
-            <Point i={1} />
-          </Show>
-          <Show from={T.k3} to={T.k4 + 6}>
-            <Point i={2} />
-          </Show>
-          <FilmCard at={T.k2 + 10} to={T.k4}>
-            <ClipVideo c={CLIPS[2]} />
-            <FilmSub />
-          </FilmCard>
-        </Wipe>
-      </Show>
-      <Show from={T.k4} to={T.k5 + 16}>
-        <PointScene i={3}>
-          <FilmCard at={T.k4 + 10} to={T.k5}>
-            <ClipVideo c={CLIPS[3]} />
-          </FilmCard>
-        </PointScene>
-      </Show>
-      <Show from={T.k5} to={T.sum + 16}>
-        <PointScene i={4} wipe={false}>
-          <FilmCard at={T.k5 + 10} to={T.sum}>
-            <ClipVideo c={CLIPS[4]} />
-          </FilmCard>
-          <YearChip />
-        </PointScene>
-      </Show>
+      {SC.map((x, i) => (
+        <Show key={i} from={x.at} to={x.to + 16}>
+          <PointScene i={i}>
+            <FilmCard at={x.at + 10} to={x.to}>
+              {x.clips.map((ci) => (
+                <ClipVideo key={ci} c={CLIPS[ci]} />
+              ))}
+              <FilmSub />
+              {i === 4 && <LogoSlot />}
+            </FilmCard>
+            {i === 1 && <EmotionChips />}
+          </PointScene>
+        </Show>
+      ))}
       <Show from={T.sum} to={T.end + 8}>
         <Summary />
       </Show>
