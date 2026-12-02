@@ -43,7 +43,12 @@ const CLIPS: Clip[] = [
   {src: [59.5, 66.0], at: 38.75}, // 5 — your logo at the end: Pagi Raya 2026
 ];
 const T = {hook: 0, k1: s(4.5), k2: s(15.4), k3: s(26.8), k4: s(33.3), k5: s(38.75), sum: s(45.25), end: s(51.7)};
-export const KUPAS_TOTAL = s(55.2);
+export const KUPAS_TOTAL = s(60.6);
+// closing: Mak's full line over black, then the logo
+const VO_AT = 52.2; // output second where src 25.25 starts
+const VO_SRC: [number, number] = [25.25, 29.15];
+const vo = (src: number) => s(VO_AT + (src - VO_SRC[0]));
+const LOGO_AT = s(56.5);
 
 // scenes: number, title, takeaway (capsule), background, which clips play in its card
 const SC: {at: number; to: number; n?: number; title: string; note: string; dark: boolean; clips: number[]}[] = [
@@ -282,25 +287,38 @@ const Summary: React.FC = () => {
     <Wipe start={a}>
       <Bg dark />
       <div style={{position: 'absolute', left: 80, right: 80, top: 560, opacity: 1 - out, filter: `blur(${out * 10}px)`}}>
-        <Words w={ws('Orang tak ingat | iklan.', a + 8, 5)} size={84} color="rgba(255,255,255,.6)" weight={600} />
-        <Words w={ws('Orang ingat | perasaan.', a + 44, 5, {3: {color: C.lime}})} size={100} color="#fff" style={{marginTop: 40}} />
+        <Words w={ws('AI buat | visual.', a + 8, 5)} size={92} color="rgba(255,255,255,.6)" weight={600} />
+        <Words w={ws('Anda bagi | jiwa.', a + 44, 5, {3: {color: C.lime}})} size={110} color="#fff" style={{marginTop: 40}} />
         <div style={{marginTop: 70, opacity: Math.min(1, pill * 1.4), transform: `scale(${0.7 + pill * 0.3})`, transformOrigin: '0 50%'}}>
-          <div style={{display: 'inline-block', background: C.lime, color: C.ink, fontFamily: C.font, fontWeight: 700, fontSize: 44, padding: '16px 40px', borderRadius: 50, boxShadow: `0 0 60px ${C.lime}44`}}>Cerita dulu. Jenama kemudian.</div>
+          <div style={{display: 'inline-block', background: C.lime, color: C.ink, fontFamily: C.font, fontWeight: 700, fontSize: 44, padding: '16px 40px', borderRadius: 50, boxShadow: `0 0 60px ${C.lime}44`}}>Cerita raya anda, gaya anda.</div>
         </div>
       </div>
     </Wipe>
   );
 };
+const MAK: [string, number][] = [['Besok', 25.35], ['kalau', 25.69], ['Mak', 25.93], ['dah', 26.09], ['tak', 26.29], ['ada,', 26.51], ['|', 0], ['tetap', 27.49], ['balik', 27.73], ['ke', 27.97], ['rumah', 28.15], ['ni', 28.35], ['ya.', 28.59]];
 const End: React.FC = () => {
   const f = useCurrentFrame();
-  const sp = useSpr(f - T.end - 4, 14, 140);
+  const sp = useSpr(f - LOGO_AT, 14, 140);
   const fade = k(f, KUPAS_TOTAL - 18, KUPAS_TOTAL - 1);
+  const lineOut = k(f, LOGO_AT - 4, LOGO_AT + 14);
   return (
     <AbsoluteFill style={{opacity: 1 - fade}}>
       <Bg dark />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 860, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: sp, transform: `scale(${0.88 + sp * 0.12})`}}>
+      <div style={{position: 'absolute', left: 80, right: 80, top: 780, textAlign: 'center', fontFamily: C.font, fontWeight: 400, fontSize: 56, lineHeight: 1.35, color: C.cream, opacity: 1 - lineOut * 0.75, transform: `translateY(${-lineOut * 120}px) scale(${1 - lineOut * 0.2})`}}>
+        {MAK.map(([w, t], i) =>
+          w === '|' ? (
+            <br key={i} />
+          ) : (
+            <span key={i} style={{display: 'inline-block', marginRight: '0.28em', opacity: k(f, vo(t) - 2, vo(t) + 8), filter: `blur(${(1 - k(f, vo(t) - 2, vo(t) + 8)) * 8}px)`}}>
+              {w}
+            </span>
+          ),
+        )}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: sp, transform: `scale(${0.88 + sp * 0.12})`}}>
         <Img src={staticFile('logo-white.png')} style={{width: 300}} />
-        <Mono dark style={{marginTop: 40, opacity: k(f, T.end + 24, T.end + 36)}}>Filem "Janji" · arahan Shazrol Suhaime</Mono>
+        <Mono dark style={{marginTop: 40, opacity: k(f, LOGO_AT + 24, LOGO_AT + 36)}}>Filem "Janji" · arahan Shazrol Suhaime</Mono>
       </div>
     </AbsoluteFill>
   );
@@ -315,7 +333,7 @@ const CUES: Cue[] = [
   ...[0, 1, 2, 3].map((i) => [T.k2 + 40 + i * 40, 'min_tick', 0.3] as Cue),
   [T.sum, 'min_whoosh', 0.35],
   [T.sum + 96, 'pop', 0.35],
-  [T.end + 4, 'min_chime', 0.45],
+  [LOGO_AT, 'min_chime', 0.45],
 ];
 
 export const ReelJanjiKupas: React.FC = () => {
@@ -334,8 +352,12 @@ export const ReelJanjiKupas: React.FC = () => {
           </Sequence>
         );
       })}
-      {/* soft bed only where the film is silent: hook and the closing thoughts */}
-      <Audio src={staticFile('music_subclair.mp3')} volume={(fr) => interpolate(fr, [0, 12, T.k1 - 10, T.k1 + 4, T.sum - 10, T.sum + 10, KUPAS_TOTAL - 20, KUPAS_TOTAL - 1], [0, 0.4, 0.4, 0, 0, 0.42, 0.42, 0], cl)} />
+      {/* Mak's full line closes the video */}
+      <Sequence from={s(VO_AT)} durationInFrames={s(VO_SRC[1] - VO_SRC[0])} layout="none">
+        <Audio src={staticFile('ref/janji_hd.mp4')} startFrom={s(VO_SRC[0])} endAt={s(VO_SRC[1])} volume={(fr) => interpolate(fr, [0, 6, s(VO_SRC[1] - VO_SRC[0]) - 10, s(VO_SRC[1] - VO_SRC[0])], [0, 1.1, 1.1, 0], cl)} />
+      </Sequence>
+      {/* soft bed only where the film is silent: hook and the closing thoughts (ducked under Mak's line) */}
+      <Audio src={staticFile('music_subclair.mp3')} volume={(fr) => interpolate(fr, [0, 12, T.k1 - 10, T.k1 + 4, T.sum - 10, T.sum + 10, s(VO_AT) - 10, s(VO_AT) + 4, LOGO_AT - 6, LOGO_AT + 10, KUPAS_TOTAL - 20, KUPAS_TOTAL - 1], [0, 0.4, 0.4, 0, 0, 0.42, 0.42, 0.12, 0.12, 0.42, 0.42, 0], cl)} />
       {CUES.map(([fr, name, vol], i) => (
         <Sequence key={`c${i}`} from={fr} durationInFrames={75} layout="none">
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
