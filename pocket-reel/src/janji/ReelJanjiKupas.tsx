@@ -36,19 +36,18 @@ type Clip = {src: [number, number]; at: number; rate?: number; muted?: boolean};
 const CLIPS: Clip[] = [
   {src: [43.45, 45.8], at: 0, rate: 0.55, muted: true}, // hook: Mak smiling, slowed, no sound
   {src: [3.83, 14.7], at: 4.5}, // 1 — storytelling: the kids' dreams
-  {src: [24.37, 35.8], at: 15.4}, // 2 — emotion: Mak's promise
-  {src: [20.27, 24.37], at: 26.8}, // 3 — no product: small family details…
-  {src: [43.43, 45.8], at: 30.9}, //     …and Mak's smile
-  {src: [52.05, 57.5], at: 33.3}, // 4 — no dialogue: Malam Raya
-  {src: [59.5, 66.0], at: 38.75}, // 5 — your logo at the end: Pagi Raya 2026
+  {src: [24.37, 39.75], at: 15.4}, // 2 — emotion: Mak's whole promise
+  {src: [20.27, 24.37], at: 30.8}, // 3 — no product: small family details…
+  {src: [40.9, 45.8], at: 34.9}, //     …Mak with the kids, Mak's smile
+  {src: [52.05, 58.6], at: 39.8}, // 4 — no dialogue: Malam Raya
+  {src: [59.4, 69.8], at: 46.35}, // 5 — your logo at the end: Pagi Raya 2026 + Mak's voice
 ];
-const T = {hook: 0, k1: s(4.5), k2: s(15.4), k3: s(26.8), k4: s(33.3), k5: s(38.75), sum: s(45.25), end: s(51.7)};
-export const KUPAS_TOTAL = s(60.6);
-// closing: Mak's full line over black, then the logo
-const VO_AT = 52.2; // output second where src 25.25 starts
+const T = {hook: 0, k1: s(4.5), k2: s(15.4), k3: s(30.8), k4: s(39.8), k5: s(46.35), sum: s(56.75), end: s(62.0)};
+export const KUPAS_TOTAL = s(67.0);
+// Mak's line laid over the empty house in point 5
+const VO_AT = 47.6; // output second where src 25.25 starts
 const VO_SRC: [number, number] = [25.25, 29.15];
 const vo = (src: number) => s(VO_AT + (src - VO_SRC[0]));
-const LOGO_AT = s(56.5);
 
 // scenes: number, title, takeaway (capsule), background, which clips play in its card
 const SC: {at: number; to: number; n?: number; title: string; note: string; dark: boolean; clips: number[]}[] = [
@@ -212,7 +211,9 @@ const Capsule: React.FC = () => {
   const f = useCurrentFrame();
   const x = SC.find((y) => f >= y.at + 24 && f < y.to);
   if (!x || !x.note) return null;
-  const v = k(f, x.at + 24, x.at + 32) * (1 - k(f, x.to - 6, x.to));
+  const st = x.at === T.k5 ? vo(29.15) + 46 : x.at + 24;
+  if (f < st) return null;
+  const v = k(f, st, st + 8) * (1 - k(f, x.to - 6, x.to));
   return (
     <div style={{position: 'absolute', top: 1300, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
       <div style={{background: '#fff', color: C.ink, fontFamily: C.font, fontWeight: 500, fontSize: 34, padding: '13px 32px', borderRadius: 40, boxShadow: '0 12px 30px rgba(0,0,0,.16)', opacity: v, transform: `translateY(${(1 - v) * 12}px) scale(${0.94 + v * 0.06})`, filter: `blur(${(1 - v) * 6}px)`, whiteSpace: 'nowrap'}}>{x.note}</div>
@@ -256,7 +257,7 @@ const EmotionChips: React.FC = () => {
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 1290, display: 'flex', justifyContent: 'center', gap: 16, opacity: 1 - out}}>
       {EMO.map((e, i) => {
-        const at = T.k2 + 40 + i * 40;
+        const at = T.k2 + 60 + i * 80;
         const sp = useSpr(f - at, 12, 190);
         const lit = f >= at && f < at + 40;
         return (
@@ -271,7 +272,7 @@ const EmotionChips: React.FC = () => {
 /** "your logo here" slot that appears in the corner of the last shot */
 const LogoSlot: React.FC = () => {
   const f = useCurrentFrame();
-  const sp = useSpr(f - T.k5 - 90, 13, 170);
+  const sp = useSpr(f - vo(29.15) - 46, 13, 170);
   return (
     <div style={{position: 'absolute', right: 26, top: 24, opacity: Math.min(1, sp * 1.4), transform: `scale(${0.7 + sp * 0.3})`, transformOrigin: '100% 0'}}>
       <div style={{border: `2.5px dashed ${C.lime}`, borderRadius: 14, padding: '10px 20px', background: 'rgba(0,0,0,.45)', fontFamily: C.mono, fontWeight: 700, fontSize: 22, letterSpacing: 2, color: C.lime}}>LOGO ANDA</div>
@@ -297,30 +298,43 @@ const Summary: React.FC = () => {
   );
 };
 const MAK: [string, number][] = [['Besok', 25.35], ['kalau', 25.69], ['Mak', 25.93], ['dah', 26.09], ['tak', 26.29], ['ada,', 26.51], ['|', 0], ['tetap', 27.49], ['balik', 27.73], ['ke', 27.97], ['rumah', 28.15], ['ni', 28.35], ['ya.', 28.59]];
-const End: React.FC = () => {
+/** Mak's voice over the empty house: word-synced subtitle inside the card */
+const MakOver: React.FC = () => {
   const f = useCurrentFrame();
-  const sp = useSpr(f - LOGO_AT, 14, 140);
-  const fade = k(f, KUPAS_TOTAL - 18, KUPAS_TOTAL - 1);
-  const lineOut = k(f, LOGO_AT - 4, LOGO_AT + 14);
+  const out = k(f, vo(29.15) + 30, vo(29.15) + 44);
   return (
-    <AbsoluteFill style={{opacity: 1 - fade}}>
-      <Bg dark />
-      <div style={{position: 'absolute', left: 80, right: 80, top: 780, textAlign: 'center', fontFamily: C.font, fontWeight: 400, fontSize: 56, lineHeight: 1.35, color: C.cream, opacity: 1 - lineOut * 0.75, transform: `translateY(${-lineOut * 120}px) scale(${1 - lineOut * 0.2})`}}>
-        {MAK.map(([w, t], i) =>
-          w === '|' ? (
-            <br key={i} />
-          ) : (
-            <span key={i} style={{display: 'inline-block', marginRight: '0.28em', opacity: k(f, vo(t) - 2, vo(t) + 8), filter: `blur(${(1 - k(f, vo(t) - 2, vo(t) + 8)) * 8}px)`}}>
-              {w}
-            </span>
-          ),
-        )}
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: sp, transform: `scale(${0.88 + sp * 0.12})`}}>
-        <Img src={staticFile('logo-white.png')} style={{width: 300}} />
-        <Mono dark style={{marginTop: 40, opacity: k(f, LOGO_AT + 24, LOGO_AT + 36)}}>Filem "Janji" · arahan Shazrol Suhaime</Mono>
-      </div>
-    </AbsoluteFill>
+    <div style={{position: 'absolute', left: 90, right: 90, top: 1245, textAlign: 'center', fontFamily: C.font, fontWeight: 500, fontSize: 36, lineHeight: 1.4, color: C.cream, background: C.card, borderRadius: 30, padding: '18px 26px', boxShadow: '0 16px 36px rgba(0,0,0,.25)', opacity: k(f, vo(25.35) - 8, vo(25.35)) * (1 - out)}}>
+      {MAK.map(([w, t], i) =>
+        w === '|' ? (
+          <br key={i} />
+        ) : (
+          <span key={i} style={{display: 'inline-block', marginRight: '0.28em', opacity: k(f, vo(t) - 2, vo(t) + 8), filter: `blur(${(1 - k(f, vo(t) - 2, vo(t) + 8)) * 8}px)`}}>
+            {w}
+          </span>
+        ),
+      )}
+    </div>
+  );
+};
+/** closing CTA: book a raya ad slot, logo last */
+const Cta: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = T.end;
+  const logo = useSpr(f - a - 64, 14, 140);
+  const fade = k(f, KUPAS_TOTAL - 18, KUPAS_TOTAL - 1);
+  return (
+    <Wipe start={a}>
+      <AbsoluteFill style={{opacity: 1 - fade}}>
+        <Bg />
+        <div style={{position: 'absolute', left: 80, right: 80, top: 600}}>
+          <Words w={ws('Book slot iklan raya | anda dengan kami | sekarang.', a + 8, 4, {9: chip})} size={92} color={C.ink} />
+        </div>
+        <div style={{position: 'absolute', left: 80, top: 1060, opacity: logo, transform: `translateY(${(1 - logo) * 20}px)`}}>
+          <Img src={staticFile('logo-dark.png')} style={{width: 280}} />
+          <Mono style={{marginTop: 26, opacity: k(f, a + 80, a + 92)}}>@pocket_production · pocketproduction.my</Mono>
+        </div>
+      </AbsoluteFill>
+    </Wipe>
   );
 };
 
@@ -329,11 +343,12 @@ const CUES: Cue[] = [
   [6, 'min_swish', 0.3],
   ...SC.map((x) => [x.at, x.dark !== (SC[SC.indexOf(x) - 1]?.dark ?? false) ? 'min_whoosh' : 'min_swish', 0.3] as Cue),
   ...SC.map((x) => [x.at + 6, 'pop', 0.25] as Cue),
-  [T.k5 + 90, 'pop', 0.35],
-  ...[0, 1, 2, 3].map((i) => [T.k2 + 40 + i * 40, 'min_tick', 0.3] as Cue),
+  [vo(29.15) + 46, 'pop', 0.35],
+  ...[0, 1, 2, 3].map((i) => [T.k2 + 60 + i * 80, 'min_tick', 0.3] as Cue),
   [T.sum, 'min_whoosh', 0.35],
   [T.sum + 96, 'pop', 0.35],
-  [LOGO_AT, 'min_chime', 0.45],
+  [T.end, 'min_whoosh', 0.35],
+  [T.end + 64, 'min_chime', 0.45],
 ];
 
 export const ReelJanjiKupas: React.FC = () => {
@@ -348,16 +363,16 @@ export const ReelJanjiKupas: React.FC = () => {
         const len = s(c.src[1] - c.src[0]);
         return (
           <Sequence key={i} from={s(c.at)} durationInFrames={len} layout="none">
-            <Audio src={staticFile('ref/janji_hd.mp4')} startFrom={s(c.src[0])} endAt={s(c.src[1])} volume={(fr) => interpolate(fr, [0, 6, len - 8, len], [0, 1, 1, 0], cl)} />
+            <Audio src={staticFile('ref/janji_hd.mp4')} startFrom={s(c.src[0])} endAt={s(c.src[1])} volume={(fr) => interpolate(fr, [0, 6, len - 8, len], [0, 1, 1, 0], cl) * (c.src[0] === 59.4 ? 0.55 : 1)} />
           </Sequence>
         );
       })}
-      {/* Mak's full line closes the video */}
+      {/* Mak's line over the empty house (point 5) */}
       <Sequence from={s(VO_AT)} durationInFrames={s(VO_SRC[1] - VO_SRC[0])} layout="none">
         <Audio src={staticFile('ref/janji_hd.mp4')} startFrom={s(VO_SRC[0])} endAt={s(VO_SRC[1])} volume={(fr) => interpolate(fr, [0, 6, s(VO_SRC[1] - VO_SRC[0]) - 10, s(VO_SRC[1] - VO_SRC[0])], [0, 1.1, 1.1, 0], cl)} />
       </Sequence>
       {/* soft bed only where the film is silent: hook and the closing thoughts (ducked under Mak's line) */}
-      <Audio src={staticFile('music_subclair.mp3')} volume={(fr) => interpolate(fr, [0, 12, T.k1 - 10, T.k1 + 4, T.sum - 10, T.sum + 10, s(VO_AT) - 10, s(VO_AT) + 4, LOGO_AT - 6, LOGO_AT + 10, KUPAS_TOTAL - 20, KUPAS_TOTAL - 1], [0, 0.4, 0.4, 0, 0, 0.42, 0.42, 0.12, 0.12, 0.42, 0.42, 0], cl)} />
+      <Audio src={staticFile('music_subclair.mp3')} volume={(fr) => interpolate(fr, [0, 12, T.k1 - 10, T.k1 + 4, T.sum - 10, T.sum + 10, KUPAS_TOTAL - 20, KUPAS_TOTAL - 1], [0, 0.4, 0.4, 0, 0, 0.42, 0.42, 0], cl)} />
       {CUES.map(([fr, name, vol], i) => (
         <Sequence key={`c${i}`} from={fr} durationInFrames={75} layout="none">
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
@@ -377,6 +392,7 @@ export const ReelJanjiKupas: React.FC = () => {
               {i === 4 && <LogoSlot />}
             </FilmCard>
             {i === 1 && <EmotionChips />}
+            {i === 4 && <MakOver />}
           </PointScene>
         </Show>
       ))}
@@ -384,7 +400,7 @@ export const ReelJanjiKupas: React.FC = () => {
         <Summary />
       </Show>
       <Show from={T.end} to={KUPAS_TOTAL}>
-        <End />
+        <Cta />
       </Show>
       <Header />
       <Capsule />
