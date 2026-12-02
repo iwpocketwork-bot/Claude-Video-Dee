@@ -10,6 +10,14 @@ import {ReelPremium, PREMIUM_TOTAL} from './premium/ReelPremium';
 import {ReelPremiumEN, PREMIUM_EN_TOTAL} from './premium_en/ReelPremiumEN';
 import {ReelSignature, SIG_TOTAL} from './signature/ReelSignature';
 import {ReelSignaturePrint, SIGP_TOTAL} from './signature/ReelSignaturePrint';
+import {ReelPrintAd02, PRINTAD02_TOTAL} from './printad02/ReelPrintAd02';
+import {ReelClean01, CLEAN01_TOTAL} from './clean01/ReelClean01';
+import {ReelPrintAd03, PRINTAD03_TOTAL} from './printad03/ReelPrintAd03';
+import {ReelJanjiTeaser, JANJI_TOTAL} from './janji/ReelJanjiTeaser';
+import {ReelPrintAd04, PRINTAD04_TOTAL} from './printad04/ReelPrintAd04';
+import {ReelClaudeEdit, CE_TOTAL} from './claudeedit/ReelClaudeEdit';
+import {ReelJanjiKupas, KUPAS_TOTAL} from './janji/ReelJanjiKupas';
+import {ReelShowcase, SHOWCASE_TOTAL} from './showcase/ReelShowcase';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -33,12 +41,28 @@ export const RemotionRoot: React.FC = () => (
     {/* Style 05 — Iklan Cetak Klasik: Berhenti panggil produk anda premium */}
     <Composition id="PocketPremium" component={ReelPremium} durationInFrames={PREMIUM_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 05b — original video + print-ad overlay graphics (English) */}
+    {/* Style 05b — Print Ad overlay, episode 02: people buy safe decisions */}
+    <Composition id="PocketPrintAd02" component={ReelPrintAd02} durationInFrames={PRINTAD02_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 05b — Print Ad overlay, episode 03: three things break a business */}
+    <Composition id="PocketPrintAd03" component={ReelPrintAd03} durationInFrames={PRINTAD03_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 05b — Print Ad No. 04: soft-selling notes over the AI raya film "Janji" (BM) */}
+    <Composition id="PocketPrintAd04" component={ReelPrintAd04} durationInFrames={PRINTAD04_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketPremiumEN" component={ReelPremiumEN} durationInFrames={PREMIUM_EN_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 06 — Pocket Signature (mix of Styles 01–05, REF-04 content) */}
     <Composition id="PocketSignature" component={ReelSignature} durationInFrames={SIG_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 06b — Pocket Signature content in the print-ad (Style 05) look */}
     <Composition id="PocketSignaturePrint" component={ReelSignaturePrint} durationInFrames={SIGP_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 06c — Pocket Clean: REF-04 look with Pocket brand kit */}
+    {/* Pocket Clean applied to own footage: cut-out talking head, upscaled, 16:9 */}
+    <Composition id="PocketClean01Wide" component={ReelClean01} durationInFrames={CLEAN01_TOTAL} fps={30} width={1920} height={1080} />
+    {/* "Janji" AI raya film — soft-sell teaser, 9:16 */}
+    <Composition id="JanjiTeaser" component={ReelJanjiTeaser} durationInFrames={JANJI_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Pocket Clean tutorial: Edit Video Guna Claude, step by step (9:16) */}
+    <Composition id="ClaudeEditTutorial" component={ReelClaudeEdit} durationInFrames={CE_TOTAL} fps={30} width={1080} height={1920} />
+    {/* "Janji" breakdown (kupasan) — Pocket Clean, text only, 9:16 */}
+    <Composition id="JanjiKupasan" component={ReelJanjiKupas} durationInFrames={KUPAS_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 07 — Pocket Showcase: before → final output, Kelas Video Guna AI (9:16) */}
+    <Composition id="PocketShowcase" component={ReelShowcase} durationInFrames={SHOWCASE_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
   </>
