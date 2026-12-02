@@ -32,6 +32,10 @@ Style 06 `PocketSignature` (mix of 01–05), Style 06b `PocketSignaturePrint`.
 - Language: Bahasa Melayu santai Pocket, with English words mixed in. Don't translate other people's English videos into BM; keep the original and add overlays with a source credit.
 - Formats: 9:16 Reels 1080×1920 and 16:9 website 1920×1080, 30 fps.
 
+## Asset library
+- `pocket-reel/public/bg/` — 15 soft gradient backgrounds (purple, teal, blue, aqua, green, lime) for infographic / motion videos. See `public/bg/README.md` for colours, sizes and which fit the brand. They are low-res: cover-scale them and add grain/drift in Remotion.
+- `pocket-reel/public/brand/claude.svg` — official Claude mark (simple-icons, #D97757) for tutorials that mention Claude.
+
 ## Shared workflow
 1. Plan the script/scenes → stills contact sheet (`npx remotion still src/index.ts <Id> f.png --frame=N --scale=0.4`) → fix overlaps.
 2. Preview 540p (`--scale=0.5`) → wait for user approval → final 1080p.
