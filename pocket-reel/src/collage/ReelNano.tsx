@@ -35,7 +35,7 @@ const VIDEO_END = s(78.95);
 export const NANO_TOTAL = VIDEO_END + s(2.5);
 
 // display spelling fixes for words the transcript heard differently
-const FIX: Record<string, string> = {chatGBT: 'ChatGPT', DoT: 'Dot', sebagian: 'sebahagian', tim: 'team', berbuat: 'boleh buat', '-macam': '-macam'};
+const FIX: Record<string, string> = {chatGBT: 'ChatGPT', DoT: 'Dot', sebagian: 'sebahagian', tim: 'team', berbuat: 'boleh buat', '-macam': '-macam', adu: 'ada', Nadi: 'Menarik', in: 'kan?'};
 const shown = (i: number) => FIX[WORDS[i][0]] ?? WORDS[i][0];
 
 type Shape = 'circle' | 'band' | 'panel' | 'brackets' | 'none';
@@ -54,12 +54,13 @@ const BEATS: {a: number; b: number; big: number[]; chip?: number[]; shape: Shape
   {a: 76, b: 90, big: [82, 83, 85, 88], shape: 'panel', prop: 'report', dx: 150, zoom: 1},
   {a: 91, b: 97, big: [92, 93], shape: 'circle', prop: 'none', dx: 0, zoom: 1.1},
   {a: 98, b: 107, big: [105], shape: 'band', prop: 'explore', dx: -130, zoom: 1},
-  {a: 108, b: 114, big: [], shape: 'none', prop: 'none', dx: 0, zoom: 1},
+  {a: 108, b: 114, big: [113, 114], shape: 'none', prop: 'none', dx: 0, zoom: 1},
   {a: 115, b: 125, big: [118], chip: [118], shape: 'panel', prop: 'calendar', dx: 150, zoom: 1},
   {a: 126, b: 132, big: [131], shape: 'brackets', prop: 'google', dx: 0, zoom: 1},
-  {a: 133, b: 144, big: [136, 137, 141, 142], shape: 'circle', prop: 'team', dx: -120, zoom: 1},
+  {a: 133, b: 142, big: [136, 137, 141, 142], shape: 'circle', prop: 'team', dx: -120, zoom: 1},
+  {a: 143, b: 144, big: [143, 144], chip: [143], shape: 'circle', prop: 'none', dx: 0, zoom: 1.1},
 ];
-const HIDE = new Set([112, 113, 114, 143, 144]); // unclear words: heard, not printed
+const HIDE = new Set<number>(); // all words confirmed by the speaker
 const startOf = (i: number) => W(BEATS[i].a) - 4;
 const endOf = (i: number) => (i + 1 < BEATS.length ? startOf(i + 1) : VIDEO_END);
 const beatAt = (f: number) => {
