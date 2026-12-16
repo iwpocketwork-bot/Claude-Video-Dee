@@ -18,6 +18,7 @@ import {ReelPrintAd04, PRINTAD04_TOTAL} from './printad04/ReelPrintAd04';
 import {ReelClaudeEdit, CE_TOTAL} from './claudeedit/ReelClaudeEdit';
 import {ReelJanjiKupas, KUPAS_TOTAL} from './janji/ReelJanjiKupas';
 import {ReelShowcase, SHOWCASE_TOTAL} from './showcase/ReelShowcase';
+import {ReelNano, NANO_TOTAL} from './collage/ReelNano';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -63,6 +64,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="JanjiKupasan" component={ReelJanjiKupas} durationInFrames={KUPAS_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 07 — Pocket Showcase: before → final output, Kelas Video Guna AI (9:16) */}
     <Composition id="PocketShowcase" component={ReelShowcase} durationInFrames={SHOWCASE_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 08 — Pocket Collage: cut-out speaker + editorial collage typography (Dot / Nano talk) */}
+    <Composition id="PocketCollageNano" component={ReelNano} durationInFrames={NANO_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
   </>
