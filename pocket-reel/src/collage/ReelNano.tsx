@@ -195,7 +195,7 @@ const Props: React.FC = () => {
     case 'offline': {
       const p = Math.round(interpolate(f, [a + 10, endOf(i)], [38, 84], cl));
       return (
-        <Paper style={{left: 240, right: 240, top: 640, padding: 22, opacity: o, transform: tr(-2), borderRadius: 14}}>
+        <Paper style={{left: 200, right: 200, top: 470, padding: 22, opacity: o, transform: tr(-2), borderRadius: 14}}>
           <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: C.mono, fontSize: 18}}>
             <span>CHAT · offline</span>
             <span>Dot · masih bekerja</span>
@@ -241,7 +241,7 @@ const Props: React.FC = () => {
       );
     case 'google':
       return (
-        <Paper style={{left: 90, right: 90, top: 660, padding: '20px 26px', borderRadius: 50, opacity: o, transform: tr(0), display: 'flex', alignItems: 'center', gap: 18}}>
+        <Paper style={{left: 90, right: 90, top: 380, padding: '20px 26px', borderRadius: 50, opacity: o, transform: tr(0), display: 'flex', alignItems: 'center', gap: 18}}>
           <svg width={40} height={40}>
             <circle cx={16} cy={16} r={12} fill="none" stroke={C.ink} strokeWidth={4} />
             <line x1={25} y1={25} x2={37} y2={37} stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
@@ -292,7 +292,7 @@ const Speaker: React.FC = () => {
   const inn = useSpr(f, 16, 120);
   const fade = k(f, VIDEO_END - 10, VIDEO_END);
   return (
-    <AbsoluteFill style={{transform: `translateX(${dx}px) translateY(${(1 - inn) * 120}px) scale(${z})`, transformOrigin: '50% 100%', filter: `blur(${blur}px) drop-shadow(0 30px 40px rgba(0,0,0,.25))`, opacity: 1 - fade}}>
+    <AbsoluteFill style={{transform: `translateX(${dx}px) translateY(${100 + (1 - inn) * 120}px) scale(${z})`, transformOrigin: '50% 100%', filter: `blur(${blur}px) drop-shadow(0 30px 40px rgba(0,0,0,.25))`, opacity: 1 - fade}}>
       <OffthreadVideo src={staticFile('ref/nano_cut.webm')} transparent muted style={{width: 1080, height: 1920}} />
     </AbsoluteFill>
   );
