@@ -366,7 +366,7 @@ export const ReelFramesTips: React.FC<{setId: string}> = ({setId}) => {
   const dark = f >= proAt ? true : f >= HOOK ? isDark(Math.min(4, Math.floor((f - HOOK) / TIP))) : false;
   return (
     <AbsoluteFill style={{background: C.black}}>
-      <Audio src={staticFile('music_infographics.mp3')} volume={(fr) => interpolate(fr, [0, 10, FRAMES_TOTAL - 25, FRAMES_TOTAL - 1], [0, 0.65, 0.65, 0], cl)} />
+      <Audio src={staticFile('music.mp3')} volume={(fr) => interpolate(fr, [0, 10, FRAMES_TOTAL - 25, FRAMES_TOTAL - 1], [0, 0.5, 0.5, 0], cl)} />
       {cues().map(([fr, name, vol], i) => (
         <Sequence key={i} from={fr} durationInFrames={75} layout="none">
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
