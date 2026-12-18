@@ -51,7 +51,7 @@ export const SETS: TipsSet[] = [
       {title: 'Eye Level', desc: 'Setara mata subject. Natural dan senang connect.', visual: ph('angle', 1)},
       {title: 'Low Angle', desc: 'Ambil dari bawah, subject nampak kuat dan power.', visual: ph('angle', 2)},
       {title: 'High Angle', desc: 'Ambil dari atas, subject nampak kecil dan vulnerable.', visual: ph('angle', 3)},
-      {title: "Bird's Eye", desc: 'Tepat dari atas, macam drone. Nampak keseluruhan susun atur.', visual: {kind: 'drone'}},
+      {title: "Bird's Eye", desc: 'Ambil dari atas, macam drone. Nampak keseluruhan susun atur.', visual: {kind: 'photo', src: 'tips3d/drone.jpg'}},
       {title: 'Dutch Angle', desc: 'Condongkan kamera sikit untuk bina tension.', visual: ph('angle', 5)},
     ],
     pro: 'Jangan ambil satu angle sahaja. Cuba 3 angle berbeza, kemudian pilih yang paling kuat.',
