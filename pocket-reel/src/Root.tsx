@@ -19,6 +19,7 @@ import {ReelClaudeEdit, CE_TOTAL} from './claudeedit/ReelClaudeEdit';
 import {ReelJanjiKupas, KUPAS_TOTAL} from './janji/ReelJanjiKupas';
 import {ReelShowcase, SHOWCASE_TOTAL} from './showcase/ReelShowcase';
 import {ReelNano, NANO_TOTAL} from './collage/ReelNano';
+import {ReelTips3D, TIPS3D_TOTAL} from './tips3d/ReelTips3D';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -66,6 +67,12 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PocketShowcase" component={ReelShowcase} durationInFrames={SHOWCASE_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 08 — Pocket Collage: cut-out speaker + editorial collage typography (Dot / Nano talk) */}
     <Composition id="PocketCollageNano" component={ReelNano} durationInFrames={NANO_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 03 3D World — tips info videos from Pocket infographics (9:16) */}
+    <Composition id="Tips3D-Colour" component={ReelTips3D} durationInFrames={TIPS3D_TOTAL} fps={30} width={1080} height={1920} defaultProps={{setId: 'Colour'}} />
+    <Composition id="Tips3D-Produk" component={ReelTips3D} durationInFrames={TIPS3D_TOTAL} fps={30} width={1080} height={1920} defaultProps={{setId: 'Produk'}} />
+    <Composition id="Tips3D-Angle" component={ReelTips3D} durationInFrames={TIPS3D_TOTAL} fps={30} width={1080} height={1920} defaultProps={{setId: 'Angle'}} />
+    <Composition id="Tips3D-BRoll" component={ReelTips3D} durationInFrames={TIPS3D_TOTAL} fps={30} width={1080} height={1920} defaultProps={{setId: 'BRoll'}} />
+    <Composition id="Tips3D-Font" component={ReelTips3D} durationInFrames={TIPS3D_TOTAL} fps={30} width={1080} height={1920} defaultProps={{setId: 'Font'}} />
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
   </>
