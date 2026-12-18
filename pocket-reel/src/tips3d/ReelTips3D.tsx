@@ -165,6 +165,7 @@ const VisualBox: React.FC<{v: Visual; at: number}> = ({v, at}) => {
     const z = interpolate(f, [at, at + T.tipLen], [1.08, 1.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return <Img src={staticFile(v.src)} style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: 20, transform: `scale(${z})`}} />;
   }
+  if (v.kind === 'drone') return <div style={{height: '100%', borderRadius: 20, background: '#86a560'}} />; // drone view lives in the Frames style
   // font specimen
   const sp = k(f, at + 12, at + 26);
   const spacing = v.italic ? interpolate(f, [at + 30, at + 70], [-6, 18], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : -4;

@@ -7,6 +7,7 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import '@fontsource/poppins/900.css';
 import '@fontsource/playfair-display/700.css';
+import '@fontsource/jetbrains-mono/400.css';
 import {SETS, Tip, TipsSet, Visual} from '../tips3d/data';
 
 // Style 09 "Pocket Frames" (ref: motion-inspiration "Frames" reel): fast beats that flip between
@@ -127,12 +128,69 @@ const Body: React.FC<{text: string; at: number; dark: boolean}> = ({text, at, da
 };
 
 // ------------------------------------------------------------------ pinned card visuals
+/** illustrated straight-down drone view (roofs, roads, trees, cars) with a drone HUD */
+const ROOFS: [number, number, number, number, string][] = [
+  [40, 40, 150, 110, '#b9573f'], [220, 30, 120, 130, '#8d8f96'], [40, 300, 130, 120, '#c9a27a'], [210, 310, 140, 110, '#b9573f'],
+  [470, 40, 160, 120, '#6f7580'], [660, 50, 100, 110, '#c9a27a'], [470, 300, 120, 130, '#b9573f'], [620, 300, 140, 120, '#8d8f96'],
+];
+const TREES: [number, number, number][] = [[200, 200, 26], [380, 70, 30], [400, 420, 24], [610, 210, 28], [740, 420, 22], [90, 460, 20], [560, 470, 26]];
+const DroneTopDown: React.FC<{at: number}> = ({at}) => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [at, at + TIP], [1.18, 1.0], cl);
+  const hud = k(f, at + 14, at + 24);
+  const car = interpolate(f, [at, at + TIP], [-60, 820], cl);
+  return (
+    <div style={{position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#7d9b5a'}}>
+      <svg viewBox="0 0 780 520" width="100%" height="100%" style={{transform: `scale(${z})`}} preserveAspectRatio="xMidYMid slice">
+        <rect width={780} height={520} fill="#86a560" />
+        {/* roads */}
+        <rect x={0} y={230} width={780} height={56} fill="#55585e" />
+        <rect x={400} y={0} width={56} height={520} fill="#55585e" />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={20 + i * 100} y={256} width={50} height={4} fill="#e8e4d8" />)}
+        {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={426} y={10 + i * 110} width={4} height={50} fill="#e8e4d8" />)}
+        {/* house roofs with ridge lines and shadows */}
+        {ROOFS.map(([x, y, w, h, c], i) => (
+          <g key={i}>
+            <rect x={x + 8} y={y + 8} width={w} height={h} fill="rgba(0,0,0,.22)" />
+            <rect x={x} y={y} width={w} height={h} fill={c} />
+            <line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke="rgba(0,0,0,.25)" strokeWidth={3} />
+          </g>
+        ))}
+        <rect x={300} y={130} width={70} height={46} rx={6} fill="#5fc7e0" stroke="#e9f1f3" strokeWidth={4} />
+        {TREES.map(([x, y, r], i) => (
+          <g key={i}>
+            <circle cx={x + 6} cy={y + 6} r={r} fill="rgba(0,0,0,.25)" />
+            <circle cx={x} cy={y} r={r} fill="#3f6b33" />
+            <circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.45} fill="#5a8a45" />
+          </g>
+        ))}
+        {/* moving cars */}
+        <rect x={car} y={240} width={46} height={22} rx={5} fill="#f4f4f0" />
+        <rect x={760 - car * 0.8} y={262} width={46} height={20} rx={5} fill="#d94f35" />
+      </svg>
+      {/* drone HUD */}
+      <div style={{position: 'absolute', inset: 0, opacity: hud, fontFamily: "'JetBrains Mono', monospace", color: '#fff', fontSize: 22, textShadow: '0 1px 4px rgba(0,0,0,.6)'}}>
+        {[[18, 18, 1, 1], [762, 18, -1, 1], [18, 502, 1, -1], [762, 502, -1, -1]].map(([x, y, sx, sy], i) => (
+          <svg key={i} width={780} height={520} style={{position: 'absolute', left: 0, top: 0}}>
+            <path d={`M${x} ${y + 40 * sy} L${x} ${y} L${x + 40 * sx} ${y}`} stroke="#fff" strokeWidth={4} fill="none" />
+          </svg>
+        ))}
+        <div style={{position: 'absolute', left: 40, top: 36}}>● REC</div>
+        <div style={{position: 'absolute', right: 40, top: 36}}>ALT 120m</div>
+        <div style={{position: 'absolute', left: 40, bottom: 34}}>GIMBAL −90°</div>
+        <div style={{position: 'absolute', left: '50%', top: '50%', width: 60, height: 60, marginLeft: -30, marginTop: -30, border: '3px solid rgba(255,255,255,.9)', borderRadius: 30}} />
+      </div>
+    </div>
+  );
+};
+
 const Inner: React.FC<{v: Visual; at: number}> = ({v, at}) => {
   const f = useCurrentFrame();
   if (v.kind === 'photo') {
     const z = interpolate(f, [at, at + TIP], [1.1, 1], cl);
     return <Img src={staticFile(v.src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />;
   }
+  if (v.kind === 'drone') return <DroneTopDown at={at} />;
   if (v.kind === 'swatch') {
     const ws = v.widths ?? v.colors.map(() => 1);
     return (

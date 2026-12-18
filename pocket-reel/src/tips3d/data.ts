@@ -3,6 +3,7 @@ export type Visual =
   | {kind: 'swatch'; colors: string[]; widths?: number[]}
   | {kind: 'readable'}
   | {kind: 'photo'; src: string}
+  | {kind: 'drone'}
   | {kind: 'font'; family: string; weight: number; italic?: boolean; size?: number};
 export type Tip = {title: string; desc: string; visual: Visual};
 export type TipsSet = {id: string; category: string; no: string; title: string[]; accent: number; tips: Tip[]; pro: string};
@@ -50,7 +51,7 @@ export const SETS: TipsSet[] = [
       {title: 'Eye Level', desc: 'Setara mata subject. Natural dan senang connect.', visual: ph('angle', 1)},
       {title: 'Low Angle', desc: 'Ambil dari bawah, subject nampak kuat dan power.', visual: ph('angle', 2)},
       {title: 'High Angle', desc: 'Ambil dari atas, subject nampak kecil dan vulnerable.', visual: ph('angle', 3)},
-      {title: "Bird's Eye", desc: 'Tepat dari atas. Best untuk flat lay dan makanan.', visual: ph('angle', 4)},
+      {title: "Bird's Eye", desc: 'Tepat dari atas, macam drone. Nampak keseluruhan susun atur.', visual: {kind: 'drone'}},
       {title: 'Dutch Angle', desc: 'Condongkan kamera sikit untuk bina tension.', visual: ph('angle', 5)},
     ],
     pro: 'Jangan ambil satu angle sahaja. Cuba 3 angle berbeza, kemudian pilih yang paling kuat.',
