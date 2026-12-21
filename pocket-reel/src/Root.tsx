@@ -12,6 +12,9 @@ import {ReelSignature, SIG_TOTAL} from './signature/ReelSignature';
 import {ReelSignaturePrint, SIGP_TOTAL} from './signature/ReelSignaturePrint';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
+import {AirVideo, AIR_TOTAL} from './info/AirVideo';
+import {GajiVideo, GAJI_TOTAL} from './info/GajiVideo';
+
 export const RemotionRoot: React.FC = () => (
   <>
     {/* Style 01 — Kinetic UI (locked) */}
@@ -41,5 +44,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Style 06c — Pocket Clean: REF-04 look with Pocket brand kit */}
     <Composition id="PocketSignatureClean" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketSignatureCleanWide" component={ReelSignatureClean} durationInFrames={SIGC_TOTAL} fps={30} width={1920} height={1080} />
+    {/* Info Explainer — 2D flat infographic + VO BM (Meta MMS) */}
+    <Composition id="InfoAir" component={AirVideo} durationInFrames={AIR_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoGaji" component={GajiVideo} durationInFrames={GAJI_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
