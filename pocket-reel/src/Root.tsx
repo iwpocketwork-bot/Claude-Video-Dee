@@ -14,6 +14,9 @@ import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 import {AirVideo, AIR_TOTAL} from './info/AirVideo';
 import {GajiVideo, GAJI_TOTAL} from './info/GajiVideo';
+import {LangitVideo, LANGIT_TOTAL} from './info/LangitVideo';
+import {NasiVideo, NASI_TOTAL} from './info/NasiVideo';
+import {TidurVideo, TIDUR_TOTAL} from './info/TidurVideo';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -47,5 +50,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Info Explainer — 2D flat infographic + VO BM (Meta MMS) */}
     <Composition id="InfoAir" component={AirVideo} durationInFrames={AIR_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoGaji" component={GajiVideo} durationInFrames={GAJI_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoLangit" component={LangitVideo} durationInFrames={LANGIT_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoNasi" component={NasiVideo} durationInFrames={NASI_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoTidur" component={TidurVideo} durationInFrames={TIDUR_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
