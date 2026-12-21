@@ -17,6 +17,11 @@ import {GajiVideo, GAJI_TOTAL} from './info/GajiVideo';
 import {LangitVideo, LANGIT_TOTAL} from './info/LangitVideo';
 import {NasiVideo, NASI_TOTAL} from './info/NasiVideo';
 import {TidurVideo, TIDUR_TOTAL} from './info/TidurVideo';
+import {PokokVideo, POKOK_TOTAL} from './info/PokokVideo';
+import {KilatVideo, KILAT_TOTAL} from './info/KilatVideo';
+import {DanaVideo, DANA_TOTAL} from './info/DanaVideo';
+import {SampahVideo, SAMPAH_TOTAL} from './info/SampahVideo';
+import {PedasVideo, PEDAS_TOTAL} from './info/PedasVideo';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -53,5 +58,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InfoLangit" component={LangitVideo} durationInFrames={LANGIT_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoNasi" component={NasiVideo} durationInFrames={NASI_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoTidur" component={TidurVideo} durationInFrames={TIDUR_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoPokok" component={PokokVideo} durationInFrames={POKOK_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoKilat" component={KilatVideo} durationInFrames={KILAT_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoDana" component={DanaVideo} durationInFrames={DANA_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoSampah" component={SampahVideo} durationInFrames={SAMPAH_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoPedas" component={PedasVideo} durationInFrames={PEDAS_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
