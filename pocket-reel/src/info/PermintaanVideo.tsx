@@ -106,7 +106,7 @@ const SceneDown: React.FC<{f: number}> = ({f}) => {
 
 const SceneAsk: React.FC<{f: number}> = ({f}) => {
   const a = P(8);
-  const o = k(f, a - 2, a + 2);
+  const o = k(f, a - 2, a);
   const s = useSpr(a, 10, 140);
   const q1 = useSpr(P(11), 10, 160);
   const q2 = useSpr(P(12), 10, 160);

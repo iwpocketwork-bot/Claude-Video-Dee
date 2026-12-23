@@ -106,7 +106,7 @@ export const Title: React.FC<{items: {text: string; a: number; b: number; color?
     <>
       {items.map((it, i) => {
         const inn = k(f, it.a, it.a + 6);
-        const out = k(f, it.b - 3, it.b);
+        const out = k(f, it.b - 1, it.b);
         const o = inn * (1 - out);
         if (o <= 0.001) return null;
         return (
@@ -152,6 +152,6 @@ export const money = (v: number) => 'RM ' + Math.round(v).toLocaleString('en-US'
 
 // Fade in only; the scene stays fully opaque until the next scene (drawn above it) has faded in.
 export const visIn = (f: number, a: number, b: number, fade0 = 8) => {
-  const fade = Math.min(fade0, 4);
+  const fade = Math.min(fade0, 2);
   return f > b + fade ? 0 : k(f, a, a + fade, Easing.linear);
 };

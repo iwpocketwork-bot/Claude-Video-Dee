@@ -106,7 +106,7 @@ const SceneGrowth: React.FC<{f: number}> = ({f}) => {
 
 const SceneTime: React.FC<{f: number}> = ({f}) => {
   const a = P(7);
-  const o = k(f, a - 2, a + 2);
+  const o = k(f, a - 2, a);
   const s = useSpr(a, 10, 140);
   const g = k(f, P(8), P(10) + 30);
   return (

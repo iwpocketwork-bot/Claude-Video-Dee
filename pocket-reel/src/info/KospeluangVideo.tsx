@@ -131,7 +131,7 @@ const SceneReal: React.FC<{f: number}> = ({f}) => {
 
 const SceneAsk: React.FC<{f: number}> = ({f}) => {
   const a = P(8);
-  const o = k(f, a - 2, a + 2);
+  const o = k(f, a - 2, a);
   const s = useSpr(a, 10, 140);
   const b = useSpr(P(10), 10, 160);
   const c = useSpr(P(12), 10, 160);
