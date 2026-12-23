@@ -117,7 +117,7 @@ const SceneSafe: React.FC<{f: number}> = ({f}) => {
 
 const SceneNote: React.FC<{f: number}> = ({f}) => {
   const a = P(8);
-  const o = k(f, a - 2, a + 10);
+  const o = k(f, a - 2, a + 2);
   const s = useSpr(a, 10, 140);
   const d = useSpr(P(10), 10, 160);
   return (

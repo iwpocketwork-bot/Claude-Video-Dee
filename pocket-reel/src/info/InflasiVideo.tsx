@@ -117,7 +117,7 @@ const SceneValue: React.FC<{f: number}> = ({f}) => {
 
 const SceneSleep: React.FC<{f: number}> = ({f}) => {
   const a = P(8);
-  const o = k(f, a - 2, a + 10);
+  const o = k(f, a - 2, a + 2);
   const s = useSpr(a, 10, 140);
   const fade = k(f, P(9), P(9) + 80);
   return (

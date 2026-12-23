@@ -105,8 +105,8 @@ export const Title: React.FC<{items: {text: string; a: number; b: number; color?
   return (
     <>
       {items.map((it, i) => {
-        const inn = k(f, it.a, it.a + 14);
-        const out = k(f, it.b - 8, it.b);
+        const inn = k(f, it.a, it.a + 6);
+        const out = k(f, it.b - 3, it.b);
         const o = inn * (1 - out);
         if (o <= 0.001) return null;
         return (
@@ -126,8 +126,8 @@ export const Title: React.FC<{items: {text: string; a: number; b: number; color?
               letterSpacing: -3,
               color: it.color ?? ink,
               opacity: o,
-              transform: `translateY(${(1 - inn) * 40 - out * 30}px)`,
-              filter: `blur(${(1 - inn) * 8 + out * 6}px)`,
+              transform: `translateY(${(1 - inn) * 20 - out * 10}px)`,
+              filter: `blur(${(1 - inn) * 4 + out * 3}px)`,
             }}
           >
             {it.text}
@@ -151,5 +151,7 @@ export const Sfx: React.FC<{list: [number, string, number?][]}> = ({list}) => (
 export const money = (v: number) => 'RM ' + Math.round(v).toLocaleString('en-US');
 
 // Fade in only; the scene stays fully opaque until the next scene (drawn above it) has faded in.
-export const visIn = (f: number, a: number, b: number, fade = 8) =>
-  f > b + fade ? 0 : k(f, a, a + fade, Easing.linear);
+export const visIn = (f: number, a: number, b: number, fade0 = 8) => {
+  const fade = Math.min(fade0, 4);
+  return f > b + fade ? 0 : k(f, a, a + fade, Easing.linear);
+};
