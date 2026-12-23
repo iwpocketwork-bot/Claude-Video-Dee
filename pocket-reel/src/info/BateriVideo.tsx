@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import vo from '../../public/vo/info_bateri.json';
-import {Caption, Sfx, Tag, Title, VoData, fr, k, vis, font, useSpr} from './kit';
+import {Caption, Sfx, Tag, Title, VoData, fr, k, visIn, font, useSpr} from './kit';
 import {Panel, Sun, Pill, Sparkle} from './shared';
 
 const D = vo as VoData;
@@ -35,7 +35,7 @@ const Thermo: React.FC<{v: number}> = ({v}) => (
 );
 
 const SceneHook: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, 0, P(1) + 2, 8);
+  const o = visIn(f, 0, P(1) + 2, 8);
   const s = useSpr(2, 11, 130);
   const drain = k(f, 20, 70);
   const q = useSpr(P(0) + 10, 9, 200);
@@ -57,7 +57,7 @@ const SceneHook: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneHeat: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(1) - 2, P(3), 8);
+  const o = visIn(f, P(1) - 2, P(3), 8);
   const s = useSpr(P(1), 10, 140);
   const heat = k(f, P(1) + 6, P(2) + 30);
   return (
@@ -82,7 +82,7 @@ const SceneHeat: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneCar: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(3) - 2, P(5), 8);
+  const o = visIn(f, P(3) - 2, P(5), 8);
   const s = useSpr(P(3), 10, 140);
   return (
     <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, opacity: o}}>
@@ -111,7 +111,7 @@ const SceneCar: React.FC<{f: number}> = ({f}) => {
 };
 
 const ScenePillow: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(5) - 2, P(7), 8);
+  const o = visIn(f, P(5) - 2, P(7), 8);
   const s = useSpr(P(5), 10, 140);
   const trap = k(f, P(6), P(6) + 30);
   const cross = k(f, P(5) + 14, P(5) + 26);
@@ -139,7 +139,7 @@ const ScenePillow: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneEmpty: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(7) - 2, P(8), 8);
+  const o = visIn(f, P(7) - 2, P(8), 8);
   const s = useSpr(P(7), 10, 140);
   const drain = k(f, P(7) + 4, P(7) + 36);
   return (

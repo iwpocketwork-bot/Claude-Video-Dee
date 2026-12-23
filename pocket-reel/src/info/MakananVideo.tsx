@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import vo from '../../public/vo/info_makanan.json';
-import {Caption, Sfx, Tag, Title, VoData, fr, k, vis, font, useSpr} from './kit';
+import {Caption, Sfx, Tag, Title, VoData, fr, k, visIn, font, useSpr} from './kit';
 import {Panel, Pill, Sparkle, Face} from './shared';
 
 const D = vo as VoData;
@@ -42,7 +42,7 @@ const Bug: React.FC<{f: number; i?: number; s?: number; color?: string}> = ({f, 
 );
 
 const SceneHook: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, 0, P(1) + 2, 8);
+  const o = visIn(f, 0, P(1) + 2, 8);
   const s = useSpr(2, 11, 130);
   const q = useSpr(P(0) + 18, 9, 200);
   return (
@@ -68,7 +68,7 @@ const SceneHook: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneWarm: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(1) - 2, P(2), 8);
+  const o = visIn(f, P(1) - 2, P(2), 8);
   const s = useSpr(P(1), 10, 140);
   return (
     <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, opacity: o}}>
@@ -88,7 +88,7 @@ const SceneWarm: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneZone: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(2) - 2, P(5), 8);
+  const o = visIn(f, P(2) - 2, P(5), 8);
   const scale = useSpr(P(2), 11, 140);
   const grow = k(f, P(3), P(3) + 50);
   const stamp = useSpr(P(4), 9, 190);
@@ -132,7 +132,7 @@ const SceneZone: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneClock: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(5) - 2, P(7), 8);
+  const o = visIn(f, P(5) - 2, P(7), 8);
   const s = useSpr(P(5), 10, 140);
   const sweep = k(f, P(6), P(6) + 40);
   return (
@@ -157,7 +157,7 @@ const SceneClock: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneFridge: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(7) - 2, P(9), 8);
+  const o = visIn(f, P(7) - 2, P(9), 8);
   const s = useSpr(P(7), 10, 140);
   const hot = useSpr(P(8), 10, 150);
   return (

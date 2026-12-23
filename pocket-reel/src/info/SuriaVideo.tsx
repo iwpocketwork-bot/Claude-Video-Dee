@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import vo from '../../public/vo/info_suria.json';
-import {Caption, Sfx, Tag, Title, VoData, fr, k, vis, font, useSpr} from './kit';
+import {Caption, Sfx, Tag, Title, VoData, fr, k, visIn, font, useSpr} from './kit';
 import {Panel, Sun, Cloud, Face, Pill, Sparkle} from './shared';
 
 const D = vo as VoData;
@@ -25,7 +25,7 @@ const UvRays: React.FC<{f: number; x1: number; y1: number; x2: number; y2: numbe
 );
 
 const SceneHook: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, 0, P(1) + 2, 8);
+  const o = visIn(f, 0, P(1) + 2, 8);
   const s = useSpr(2, 11, 130);
   const burn = k(f, 30, 70);
   return (
@@ -52,7 +52,7 @@ const SceneHook: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneUv: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(1) - 2, P(3), 8);
+  const o = visIn(f, P(1) - 2, P(3), 8);
   const a = k(f, P(1), P(1) + 14);
   const eye = k(f, P(1) + 12, P(1) + 24);
   const cloud = useSpr(P(2) - 4, 10, 140);
@@ -83,7 +83,7 @@ const SceneUv: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneSkin: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(3) - 2, P(5), 8);
+  const o = visIn(f, P(3) - 2, P(5), 8);
   const hit = k(f, P(3), P(3) + 20);
   const dmg = k(f, P(3) + 14, P(3) + 40);
   const age = k(f, P(4), P(4) + 24);
@@ -121,7 +121,7 @@ const SceneSkin: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneScreen: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(5) - 2, P(8), 8);
+  const o = visIn(f, P(5) - 2, P(8), 8);
   const s = useSpr(P(5), 10, 140);
   const shield = k(f, P(6), P(6) + 20);
   const lvl = k(f, P(7), P(7) + 14);
@@ -153,7 +153,7 @@ const SceneScreen: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneClock: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(8) - 2, P(9), 8);
+  const o = visIn(f, P(8) - 2, P(9), 8);
   const s = useSpr(P(8), 10, 140);
   const sweep = k(f, P(8) + 6, P(8) + 50);
   return (

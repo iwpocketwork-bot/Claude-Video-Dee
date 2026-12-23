@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import vo from '../../public/vo/info_bersin.json';
-import {Caption, Sfx, Tag, Title, VoData, fr, k, vis, font, useSpr} from './kit';
+import {Caption, Sfx, Tag, Title, VoData, fr, k, visIn, font, useSpr} from './kit';
 import {Panel, Face, Pill, Sparkle} from './shared';
 
 const D = vo as VoData;
@@ -27,7 +27,7 @@ const Droplets: React.FC<{f: number; t: number; reach: number; color?: string}> 
 );
 
 const SceneHook: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, 0, P(1) + 2, 8);
+  const o = visIn(f, 0, P(1) + 2, 8);
   const s = useSpr(2, 11, 130);
   const q = useSpr(P(0) + 8, 9, 200);
   return (
@@ -48,7 +48,7 @@ const SceneHook: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneSneeze: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(1) - 2, P(3), 8);
+  const o = visIn(f, P(1) - 2, P(3), 8);
   const s = useSpr(P(1), 10, 140);
   const dust = k(f, P(1) + 6, P(1) + 30);
   const blast = k(f, P(2), P(2) + 24);
@@ -77,7 +77,7 @@ const SceneSneeze: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneSpray: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(3) - 2, P(5), 8);
+  const o = visIn(f, P(3) - 2, P(5), 8);
   const s = useSpr(P(3), 10, 140);
   const t = f * 0.012;
   const far = k(f, P(4), P(4) + 24);
@@ -107,7 +107,7 @@ const SceneSpray: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneCover: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(5) - 2, P(8), 8);
+  const o = visIn(f, P(5) - 2, P(8), 8);
   const s = useSpr(P(5), 10, 140);
   const tissue = useSpr(P(6), 10, 160);
   const arm = useSpr(P(7), 10, 160);
@@ -136,7 +136,7 @@ const SceneCover: React.FC<{f: number}> = ({f}) => {
 
 const SceneWash: React.FC<{f: number}> = ({f}) => {
   const a = P(8);
-  const o = vis(f, a - 2, P(10), 8);
+  const o = visIn(f, a - 2, P(10), 8);
   const s = useSpr(a, 10, 140);
   return (
     <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, opacity: o}}>

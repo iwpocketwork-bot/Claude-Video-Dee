@@ -149,3 +149,7 @@ export const Sfx: React.FC<{list: [number, string, number?][]}> = ({list}) => (
 );
 
 export const money = (v: number) => 'RM ' + Math.round(v).toLocaleString('en-US');
+
+// Fade in only; the scene stays fully opaque until the next scene (drawn above it) has faded in.
+export const visIn = (f: number, a: number, b: number, fade = 8) =>
+  f > b + fade ? 0 : k(f, a, a + fade, Easing.linear);

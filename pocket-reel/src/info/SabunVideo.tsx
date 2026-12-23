@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import vo from '../../public/vo/info_sabun.json';
-import {Caption, Sfx, Tag, Title, VoData, fr, k, vis, font, useSpr} from './kit';
+import {Caption, Sfx, Tag, Title, VoData, fr, k, visIn, font, useSpr} from './kit';
 import {Panel, Pill, Sparkle} from './shared';
 
 const D = vo as VoData;
@@ -51,7 +51,7 @@ const Virus: React.FC<{f: number; s?: number; ring?: number}> = ({f, s = 1, ring
 );
 
 const SceneHook: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, 0, P(1) + 4, 8);
+  const o = visIn(f, 0, P(1) + 4, 8);
   const s = useSpr(2, 11, 130);
   const q = useSpr(P(0) + 20, 9, 190);
   return (
@@ -81,7 +81,7 @@ const SceneHook: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneWater: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(1) - 2, P(2), 8);
+  const o = visIn(f, P(1) - 2, P(2), 8);
   const s = useSpr(P(1), 10, 150);
   const cross = k(f, P(1) + 18, P(1) + 30);
   return (
@@ -112,7 +112,7 @@ const SceneWater: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneMolecule: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(2) - 2, P(5), 8);
+  const o = visIn(f, P(2) - 2, P(5), 8);
   const s = useSpr(P(2), 10, 140);
   const head = k(f, P(3), P(3) + 12);
   const tail = k(f, P(4), P(4) + 12);
@@ -143,7 +143,7 @@ const SceneMolecule: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneAction: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(5) - 2, P(7), 8);
+  const o = visIn(f, P(5) - 2, P(7), 8);
   const grab = k(f, P(5), P(5) + 24);
   const flush = k(f, P(6), P(6) + 30);
   const n = 10;
@@ -182,7 +182,7 @@ const SceneAction: React.FC<{f: number}> = ({f}) => {
 };
 
 const SceneVirus: React.FC<{f: number}> = ({f}) => {
-  const o = vis(f, P(7) - 2, P(8) + 6, 8);
+  const o = visIn(f, P(7) - 2, P(8) + 6, 8);
   const s = useSpr(P(7), 10, 140);
   const pop = k(f, P(7) + 20, P(7) + 50);
   return (
