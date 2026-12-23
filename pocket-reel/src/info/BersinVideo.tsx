@@ -70,7 +70,7 @@ const SceneSneeze: React.FC<{f: number}> = ({f}) => {
             <path key={i} d={`M0 ${(i - 1) * 40} L${180 + blast * 260} ${(i - 1) * 70}`} stroke="#a5d8ff" strokeWidth={14} strokeLinecap="round" strokeDasharray="40 24" strokeDashoffset={-f * 8} opacity={blast} />
           ))}
         </g>
-        <Pill x={540} y={1230} w={640} text={blast > 0.3 ? 'Udara laju keluar!' : 'Tolak habuk & kuman'} fill={blast > 0.3 ? BLUE : TEAL} size={42} s={k(f, P(1) + 20, P(1) + 34)} />
+        <Pill x={540} y={1195} w={640} text={blast > 0.3 ? 'Udara laju keluar!' : 'Tolak habuk & kuman'} fill={blast > 0.3 ? BLUE : TEAL} size={42} s={k(f, P(1) + 20, P(1) + 34)} />
       </Panel>
     </svg>
   );
@@ -96,7 +96,7 @@ const SceneSpray: React.FC<{f: number}> = ({f}) => {
           <line x1={340} y1={1160} x2={340} y2={1200} stroke={RED} strokeWidth={8} strokeLinecap="round" />
           <line x1={940} y1={1160} x2={940} y2={1200} stroke={RED} strokeWidth={8} strokeLinecap="round" />
         </g>
-        <Pill x={640} y={1240} w={440} text="Sampai jauh" fill={RED} size={42} s={far} />
+        <Pill x={640} y={1195} w={440} text="Sampai jauh" fill={RED} size={42} s={far} />
         {/* other person */}
         <g transform="translate(880 920)" opacity={far}>
           <Face r={64} mood="sad" />
@@ -122,13 +122,13 @@ const SceneCover: React.FC<{f: number}> = ({f}) => {
           <rect x={-90} y={-70} width={180} height={140} rx={24} fill="#fff" stroke="#adb5bd" strokeWidth={8} />
           <path d="M-60 -30 Q0 -10 60 -30 M-60 10 Q0 30 60 10" stroke="#ced4da" strokeWidth={6} fill="none" />
         </g>
-        <Pill x={340} y={1200} w={300} text="Tisu" fill={TEAL} size={42} s={tissue} />
+        <Pill x={340} y={1195} w={300} text="Tisu" fill={TEAL} size={42} s={tissue} />
         {/* sleeve */}
         <g transform={`translate(${760 + (1 - arm) * 200} 980) rotate(-24)`} opacity={arm}>
           <rect x={-170} y={-60} width={340} height={120} rx={60} fill={BLUE} />
           <rect x={-170} y={-60} width={70} height={120} rx={30} fill="#1c7ed6" />
         </g>
-        <Pill x={760} y={1200} w={340} text="Lengan baju" fill={BLUE} size={40} s={arm} />
+        <Pill x={760} y={1195} w={340} text="Lengan baju" fill={BLUE} size={40} s={arm} />
       </Panel>
     </svg>
   );

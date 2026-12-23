@@ -75,7 +75,7 @@ const SceneHeat: React.FC<{f: number}> = ({f}) => {
         {heat > 0.3 && [0, 1, 2].map((i) => (
           <path key={i} d={`M${340 + i * 60} 640 q20 -30 0 -60 t0 -60`} stroke={RED} strokeWidth={10} fill="none" strokeLinecap="round" opacity={heat * 0.8} transform={`translate(0 ${-((f * 1.6 + i * 20) % 30)})`} />
         ))}
-        <Pill x={540} y={1260} w={560} text="Litium ion tak suka panas" fill={RED} size={38} s={k(f, P(2), P(2) + 14)} />
+        <Pill x={540} y={1195} w={560} text="Litium ion tak suka panas" fill={RED} size={38} s={k(f, P(2), P(2) + 14)} />
       </Panel>
     </svg>
   );
@@ -104,7 +104,7 @@ const SceneCar: React.FC<{f: number}> = ({f}) => {
         {[0, 1, 2, 3].map((i) => (
           <path key={i} d={`M${340 + i * 110} 740 q20 -30 0 -60 t0 -60`} stroke={RED} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.7} transform={`translate(0 ${-((f * 1.4 + i * 20) % 30)})`} />
         ))}
-        <Pill x={540} y={1280} w={620} text="Kereta panas = bahaya" fill={RED} size={42} s={k(f, P(4), P(4) + 14)} />
+        <Pill x={540} y={1195} w={620} text="Kereta panas = bahaya" fill={RED} size={42} s={k(f, P(4), P(4) + 14)} />
       </Panel>
     </svg>
   );
@@ -132,7 +132,7 @@ const ScenePillow: React.FC<{f: number}> = ({f}) => {
           <circle r={260} fill="none" stroke={RED} strokeWidth={22} />
           <line x1={-184} y1={-184} x2={184} y2={184} stroke={RED} strokeWidth={22} strokeLinecap="round" />
         </g>
-        <Pill x={540} y={1290} w={560} text="Haba terperangkap" fill={RED} size={42} s={trap} />
+        <Pill x={540} y={1195} w={560} text="Haba terperangkap" fill={RED} size={42} s={trap} />
       </Panel>
     </svg>
   );
@@ -148,7 +148,7 @@ const SceneEmpty: React.FC<{f: number}> = ({f}) => {
         <g transform="translate(540 880)">
           <Phone level={0.5 - drain * 0.48} s={s * 1.4} />
         </g>
-        {drain > 0.7 && <Pill x={540} y={1260} w={500} text="Jangan 0% selalu" fill={ORANGE} size={44} s={k(f, P(7) + 26, P(7) + 38)} />}
+        {drain > 0.7 && <Pill x={540} y={1195} w={500} text="Jangan 0% selalu" fill={ORANGE} size={44} s={k(f, P(7) + 26, P(7) + 38)} />}
       </Panel>
     </svg>
   );
@@ -170,7 +170,7 @@ const SceneEnd: React.FC<{f: number}> = ({f}) => {
         </g>
         <Sparkle x={250} y={650} s={0.9 + Math.sin(f / 6) * 0.2} color={GREEN} />
         <Sparkle x={850} y={1100} s={0.8 + Math.cos(f / 6) * 0.2} color={ORANGE} />
-        <Pill x={540} y={1280} w={460} text="Tahan lebih lama" fill={GREEN} size={44} s={charge} />
+        <Pill x={540} y={1195} w={460} text="Tahan lebih lama" fill={GREEN} size={44} s={charge} />
       </Panel>
     </svg>
   );

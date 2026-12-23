@@ -172,7 +172,7 @@ const SceneClock: React.FC<{f: number}> = ({f}) => {
         <g transform={`translate(540 860)`}>
           <circle r={250} fill="none" stroke={ORANGE} strokeWidth={14} strokeDasharray="30 22" strokeLinecap="round" transform={`rotate(${f * 2})`} opacity={s} />
         </g>
-        <Pill x={540} y={1250} w={520} text="Sapu setiap 2 jam" fill={ORANGE} size={46} s={k(f, P(8) + 8, P(8) + 22)} />
+        <Pill x={540} y={1195} w={520} text="Sapu setiap 2 jam" fill={ORANGE} size={46} s={k(f, P(8) + 8, P(8) + 22)} />
       </Panel>
     </svg>
   );

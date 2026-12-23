@@ -105,7 +105,7 @@ const SceneWater: React.FC<{f: number}> = ({f}) => {
         <g opacity={cross} transform="translate(540 1000)">
           <line x1={-130} y1={-130} x2={130} y2={130} stroke="#e03131" strokeWidth={0} />
         </g>
-        <Pill x={540} y={1260 - 40} w={560} text="Air tak cukup" fill="#e03131" size={44} s={cross} />
+        <Pill x={540} y={1195} w={560} text="Air tak cukup" fill="#e03131" size={44} s={cross} />
       </Panel>
     </svg>
   );
@@ -175,7 +175,7 @@ const SceneAction: React.FC<{f: number}> = ({f}) => {
           [0, 1, 2].map((i) => (
             <path key={i} d={`M${100} ${760 + i * 130} C300 ${700 + i * 130} 500 ${820 + i * 130} 980 ${760 + i * 130}`} stroke={BLUE} strokeWidth={22} strokeLinecap="round" fill="none" strokeDasharray="40 30" strokeDashoffset={-f * 6} opacity={flush * 0.8} />
           ))}
-        <Pill x={540} y={1260} w={620} text={flush > 0.3 ? 'Dibilas pergi' : 'Mencengkam kuman'} fill={flush > 0.3 ? BLUE : ORANGE} size={44} s={k(f, P(5) + 10, P(5) + 22)} />
+        <Pill x={540} y={1195} w={620} text={flush > 0.3 ? 'Dibilas pergi' : 'Mencengkam kuman'} fill={flush > 0.3 ? BLUE : ORANGE} size={44} s={k(f, P(5) + 10, P(5) + 22)} />
       </Panel>
     </svg>
   );
@@ -203,7 +203,7 @@ const SceneVirus: React.FC<{f: number}> = ({f}) => {
           );
         })}
         {pop > 0.4 && Array.from({length: 8}).map((_, i) => <Sparkle key={i} x={540 + Math.cos(i) * 190 * pop} y={880 + Math.sin(i) * 190 * pop} s={0.4} color="#ffd43b" />)}
-        <Pill x={540} y={1260} w={640} text="Lapisan virus pecah" fill={PURPLE} size={44} s={pop} />
+        <Pill x={540} y={1195} w={640} text="Lapisan virus pecah" fill={PURPLE} size={44} s={pop} />
       </Panel>
     </svg>
   );

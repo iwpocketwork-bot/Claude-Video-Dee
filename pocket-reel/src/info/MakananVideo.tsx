@@ -81,7 +81,7 @@ const SceneWarm: React.FC<{f: number}> = ({f}) => {
         <g transform="translate(540 900) scale(3)">
           <path d="M-14 -36 Q0 -48 14 -36" stroke="none" fill="none" />
         </g>
-        <Pill x={540} y={1240} w={500} text="Suka suhu suam" fill={ORANGE} size={46} s={k(f, P(1) + 10, P(1) + 24)} />
+        <Pill x={540} y={1195} w={500} text="Suka suhu suam" fill={ORANGE} size={46} s={k(f, P(1) + 10, P(1) + 24)} />
       </Panel>
     </svg>
   );
