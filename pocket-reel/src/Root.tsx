@@ -27,6 +27,11 @@ import {MakananVideo, MAKANAN_TOTAL} from './info/MakananVideo';
 import {SuriaVideo, SURIA_TOTAL} from './info/SuriaVideo';
 import {BersinVideo, BERSIN_TOTAL} from './info/BersinVideo';
 import {BateriVideo, BATERI_TOTAL} from './info/BateriVideo';
+import {PelangiVideo, PELANGI_TOTAL} from './info/PelangiVideo';
+import {LautVideo, LAUT_TOTAL} from './info/LautVideo';
+import {MenguapVideo, MENGUAP_TOTAL} from './info/MenguapVideo';
+import {JariVideo, JARI_TOTAL} from './info/JariVideo';
+import {PerutVideo, PERUT_TOTAL} from './info/PerutVideo';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -73,5 +78,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InfoSuria" component={SuriaVideo} durationInFrames={SURIA_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoBersin" component={BersinVideo} durationInFrames={BERSIN_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoBateri" component={BateriVideo} durationInFrames={BATERI_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoPelangi" component={PelangiVideo} durationInFrames={PELANGI_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoLaut" component={LautVideo} durationInFrames={LAUT_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoMenguap" component={MenguapVideo} durationInFrames={MENGUAP_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoJari" component={JariVideo} durationInFrames={JARI_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoPerut" component={PerutVideo} durationInFrames={PERUT_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
