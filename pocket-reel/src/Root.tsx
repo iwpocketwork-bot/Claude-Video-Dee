@@ -32,6 +32,11 @@ import {LautVideo, LAUT_TOTAL} from './info/LautVideo';
 import {MenguapVideo, MENGUAP_TOTAL} from './info/MenguapVideo';
 import {JariVideo, JARI_TOTAL} from './info/JariVideo';
 import {PerutVideo, PERUT_TOTAL} from './info/PerutVideo';
+import {InflasiVideo, INFLASI_TOTAL} from './info/InflasiVideo';
+import {KompaunVideo, KOMPAUN_TOTAL} from './info/KompaunVideo';
+import {PermintaanVideo, PERMINTAAN_TOTAL} from './info/PermintaanVideo';
+import {KospeluangVideo, KOSPELUANG_TOTAL} from './info/KospeluangVideo';
+import {TelurVideo, TELUR_TOTAL} from './info/TelurVideo';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -83,5 +88,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InfoMenguap" component={MenguapVideo} durationInFrames={MENGUAP_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoJari" component={JariVideo} durationInFrames={JARI_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="InfoPerut" component={PerutVideo} durationInFrames={PERUT_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoInflasi" component={InflasiVideo} durationInFrames={INFLASI_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoKompaun" component={KompaunVideo} durationInFrames={KOMPAUN_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoPermintaan" component={PermintaanVideo} durationInFrames={PERMINTAAN_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoKospeluang" component={KospeluangVideo} durationInFrames={KOSPELUANG_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="InfoTelur" component={TelurVideo} durationInFrames={TELUR_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
