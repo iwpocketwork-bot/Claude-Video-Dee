@@ -19,7 +19,7 @@ export const vis = (f: number, a: number, b: number, fade = 10) =>
 export const useSpr = (delay: number, damping = 12, stiffness = 140) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  return spring({frame: f - delay, fps, config: {damping, stiffness}});
+  return spring({frame: f - delay + 5, fps, config: {damping, stiffness}});
 };
 export const fr = (s: number) => Math.round(s * FPS);
 
@@ -105,8 +105,8 @@ export const Title: React.FC<{items: {text: string; a: number; b: number; color?
   return (
     <>
       {items.map((it, i) => {
-        const inn = k(f, it.a, it.a + 6);
-        const out = k(f, it.b - 1, it.b);
+        const inn = k(f, it.a, it.a + 3);
+        const out = k(f, it.b, it.b + 3);
         const o = inn * (1 - out);
         if (o <= 0.001) return null;
         return (
