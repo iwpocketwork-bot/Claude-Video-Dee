@@ -21,6 +21,7 @@ import {ReelShowcase, SHOWCASE_TOTAL} from './showcase/ReelShowcase';
 import {ReelNano, NANO_TOTAL} from './collage/ReelNano';
 import {ReelTips3D, TIPS3D_TOTAL} from './tips3d/ReelTips3D';
 import {ReelFramesTips, FRAMES_TOTAL} from './frames/ReelFramesTips';
+import {ReelPrintAd05, PRINTAD05_TOTAL} from './printad05/ReelPrintAd05';
 import {ReelSignatureClean, SIGC_TOTAL} from './signature/ReelSignatureClean';
 
 export const RemotionRoot: React.FC = () => (
@@ -50,6 +51,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PocketPrintAd03" component={ReelPrintAd03} durationInFrames={PRINTAD03_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 05b — Print Ad No. 04: soft-selling notes over the AI raya film "Janji" (BM) */}
     <Composition id="PocketPrintAd04" component={ReelPrintAd04} durationInFrames={PRINTAD04_TOTAL} fps={30} width={1080} height={1920} />
+    {/* Style 05b — Print Ad No. 05: tell their story, not yours (Nike "Just Do It") */}
+    <Composition id="PocketPrintAd05" component={ReelPrintAd05} durationInFrames={PRINTAD05_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="PocketPremiumEN" component={ReelPremiumEN} durationInFrames={PREMIUM_EN_TOTAL} fps={30} width={1080} height={1920} />
     {/* Style 06 — Pocket Signature (mix of Styles 01–05, REF-04 content) */}
     <Composition id="PocketSignature" component={ReelSignature} durationInFrames={SIG_TOTAL} fps={30} width={1080} height={1920} />
